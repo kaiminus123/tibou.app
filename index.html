@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Tibou.apps, vitrine des futures applications web de Tibou.">
+    <title>Tibou.apps</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <canvas id="code-canvas" aria-hidden="true"></canvas>
+
+    <header class="site-header">
+      <a class="brand" href="#top" aria-label="Tibou.apps">
+        <span class="brand-mark">{}</span>
+        <span>Tibou<span class="brand-dot">.</span>apps</span>
+      </a>
+
+      <nav class="main-nav" aria-label="Sections">
+        <a href="#studio">Studio</a>
+        <a href="#apps">Apps</a>
+        <a href="#roadmap">Roadmap</a>
+        <a href="#profil">Profil</a>
+      </nav>
+    </header>
+
+    <main id="top">
+      <section class="hero" id="studio" aria-labelledby="hero-title">
+        <div class="hero-content">
+          <p class="eyebrow">Monokaï extended / web apps lab</p>
+          <h1 id="hero-title">Tibou.apps</h1>
+          <p class="hero-copy">
+            Une vitrine sombre, rapide et évolutive pour exposer mes futures applications web, du prototype utile au produit prêt à partager.
+          </p>
+          <div class="hero-actions">
+            <a class="primary-action" href="#apps">Voir les apps</a>
+            <a class="secondary-action" href="#profil">Me présenter</a>
+          </div>
+        </div>
+
+        <aside class="status-panel" aria-label="Aperçu du studio">
+          <div class="panel-topline">
+            <span class="traffic red"></span>
+            <span class="traffic yellow"></span>
+            <span class="traffic green"></span>
+            <span class="panel-title">workspace.ts</span>
+          </div>
+          <div class="code-preview" aria-hidden="true">
+            <span><i>const</i> portfolio = {</span>
+            <span>&nbsp;&nbsp;theme: <b>"monokai"</b>,</span>
+            <span>&nbsp;&nbsp;sections: [<b>"apps"</b>, <b>"profil"</b>],</span>
+            <span>&nbsp;&nbsp;status: <b>"building"</b></span>
+            <span>};</span>
+          </div>
+        </aside>
+      </section>
+
+      <section class="apps-section" id="apps" aria-labelledby="apps-title">
+        <div class="section-heading">
+          <p class="eyebrow">Applications</p>
+          <h2 id="apps-title">Menu des futures apps</h2>
+        </div>
+
+        <div class="app-layout">
+          <div class="app-menu" aria-label="Menu des applications">
+            <button class="app-tab is-active" type="button" data-target="pulse">
+              <span class="tab-icon">01</span>
+              <span>
+                <strong>Pulseboard</strong>
+                <small>Tableaux de bord</small>
+              </span>
+            </button>
+            <button class="app-tab" type="button" data-target="forge">
+              <span class="tab-icon">02</span>
+              <span>
+                <strong>Prompt Forge</strong>
+                <small>Outils IA</small>
+              </span>
+            </button>
+            <button class="app-tab" type="button" data-target="notes">
+              <span class="tab-icon">03</span>
+              <span>
+                <strong>Focus Notes</strong>
+                <small>Productivité</small>
+              </span>
+            </button>
+            <button class="app-tab" type="button" data-target="vault">
+              <span class="tab-icon">04</span>
+              <span>
+                <strong>Link Vault</strong>
+                <small>Collections</small>
+              </span>
+            </button>
+          </div>
+
+          <div class="app-stage">
+            <article class="app-card is-visible" id="pulse" data-app-card>
+              <div class="app-card-header">
+                <span class="app-kicker">Analytics</span>
+                <span class="app-state">Concept</span>
+              </div>
+              <h3>Pulseboard</h3>
+              <p>Un espace pour suivre métriques, objectifs et signaux importants dans une interface dense et lisible.</p>
+              <div class="metric-grid" aria-hidden="true">
+                <span><strong>84%</strong><small>uptime</small></span>
+                <span><strong>12</strong><small>widgets</small></span>
+                <span><strong>4.8</strong><small>score</small></span>
+              </div>
+            </article>
+
+            <article class="app-card" id="forge" data-app-card>
+              <div class="app-card-header">
+                <span class="app-kicker">IA</span>
+                <span class="app-state">Prototype</span>
+              </div>
+              <h3>Prompt Forge</h3>
+              <p>Un atelier pour organiser, tester et améliorer des prompts réutilisables pour différents workflows.</p>
+              <div class="token-strip" aria-hidden="true">
+                <span>system</span>
+                <span>context</span>
+                <span>output</span>
+              </div>
+            </article>
+
+            <article class="app-card" id="notes" data-app-card>
+              <div class="app-card-header">
+                <span class="app-kicker">Focus</span>
+                <span class="app-state">À venir</span>
+              </div>
+              <h3>Focus Notes</h3>
+              <p>Des notes courtes, actionnables et reliées aux projets en cours, pensées pour retrouver vite l’essentiel.</p>
+              <div class="note-lines" aria-hidden="true">
+                <span></span>
+                <span></span>
+                <span></span>
+              </div>
+            </article>
+
+            <article class="app-card" id="vault" data-app-card>
+              <div class="app-card-header">
+                <span class="app-kicker">Curation</span>
+                <span class="app-state">Idée</span>
+              </div>
+              <h3>Link Vault</h3>
+              <p>Une collection privée ou publique de ressources web, classées par sujets, usages et niveaux de priorité.</p>
+              <div class="vault-stack" aria-hidden="true">
+                <span></span>
+                <span></span>
+                <span></span>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="roadmap-section" id="roadmap" aria-labelledby="roadmap-title">
+        <div class="section-heading">
+          <p class="eyebrow">Roadmap</p>
+          <h2 id="roadmap-title">Un site prêt à grandir</h2>
+        </div>
+        <div class="timeline">
+          <article>
+            <span>Now</span>
+            <h3>Vitrine</h3>
+            <p>Une base claire pour présenter chaque app avec son statut, son objectif et son identité.</p>
+          </article>
+          <article>
+            <span>Next</span>
+            <h3>Démos</h3>
+            <p>Ajout de liens, captures, vidéos courtes et pages dédiées quand les premiers projets seront prêts.</p>
+          </article>
+          <article>
+            <span>Later</span>
+            <h3>Journal</h3>
+            <p>Suivi des versions, décisions produit et apprentissages utiles au fil des publications.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="profile-section" id="profil" aria-labelledby="profile-title">
+        <div class="profile-avatar" aria-hidden="true">
+          <span>T</span>
+        </div>
+        <div>
+          <p class="eyebrow">Présentation</p>
+          <h2 id="profile-title">Tibou</h2>
+          <p>
+            Je construis des applications web avec une préférence pour les interfaces rapides, propres et utiles. Cette page servira de point d’entrée pour centraliser mes projets et montrer leur progression.
+          </p>
+          <div class="profile-links">
+            <a href="mailto:contact@tibou.apps">contact@tibou.apps</a>
+            <a href="#apps">Portfolio</a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
