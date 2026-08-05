@@ -5,6 +5,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="description" content="Tibou.apps, vitrine des futures applications web de Tibou.">
     <title>Tibou.apps</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;800&family=JetBrains+Mono:wght@400;700;800&display=swap">
     <link rel="stylesheet" href="styles.css">
   </head>
   <body>
@@ -62,29 +65,29 @@
         </div>
 
         <div class="app-layout">
-          <div class="app-menu" aria-label="Menu des applications">
-            <button class="app-tab is-active" type="button" data-target="pulse">
+          <div class="app-menu" role="tablist" aria-orientation="vertical" aria-label="Menu des applications">
+            <button class="app-tab is-active" type="button" role="tab" id="tab-pulse" aria-controls="pulse" aria-selected="true">
               <span class="tab-icon">01</span>
               <span>
                 <strong>Pulseboard</strong>
                 <small>Tableaux de bord</small>
               </span>
             </button>
-            <button class="app-tab" type="button" data-target="forge">
+            <button class="app-tab" type="button" role="tab" id="tab-forge" aria-controls="forge" aria-selected="false" tabindex="-1">
               <span class="tab-icon">02</span>
               <span>
                 <strong>Prompt Forge</strong>
                 <small>Outils IA</small>
               </span>
             </button>
-            <button class="app-tab" type="button" data-target="notes">
+            <button class="app-tab" type="button" role="tab" id="tab-notes" aria-controls="notes" aria-selected="false" tabindex="-1">
               <span class="tab-icon">03</span>
               <span>
                 <strong>Focus Notes</strong>
                 <small>Productivité</small>
               </span>
             </button>
-            <button class="app-tab" type="button" data-target="vault">
+            <button class="app-tab" type="button" role="tab" id="tab-vault" aria-controls="vault" aria-selected="false" tabindex="-1">
               <span class="tab-icon">04</span>
               <span>
                 <strong>Link Vault</strong>
@@ -94,7 +97,7 @@
           </div>
 
           <div class="app-stage">
-            <article class="app-card is-visible" id="pulse" data-app-card>
+            <article class="app-card" id="pulse" role="tabpanel" aria-labelledby="tab-pulse" tabindex="0">
               <div class="app-card-header">
                 <span class="app-kicker">Analytics</span>
                 <span class="app-state">Concept</span>
@@ -108,7 +111,7 @@
               </div>
             </article>
 
-            <article class="app-card" id="forge" data-app-card>
+            <article class="app-card" id="forge" role="tabpanel" aria-labelledby="tab-forge" tabindex="0" hidden>
               <div class="app-card-header">
                 <span class="app-kicker">IA</span>
                 <span class="app-state">Prototype</span>
@@ -122,7 +125,7 @@
               </div>
             </article>
 
-            <article class="app-card" id="notes" data-app-card>
+            <article class="app-card" id="notes" role="tabpanel" aria-labelledby="tab-notes" tabindex="0" hidden>
               <div class="app-card-header">
                 <span class="app-kicker">Focus</span>
                 <span class="app-state">À venir</span>
@@ -136,7 +139,7 @@
               </div>
             </article>
 
-            <article class="app-card" id="vault" data-app-card>
+            <article class="app-card" id="vault" role="tabpanel" aria-labelledby="tab-vault" tabindex="0" hidden>
               <div class="app-card-header">
                 <span class="app-kicker">Curation</span>
                 <span class="app-state">Idée</span>

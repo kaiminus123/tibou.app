@@ -1,13 +1,48 @@
+const tablist = document.querySelector(".app-menu");
 const tabs = Array.from(document.querySelectorAll(".app-tab"));
-const cards = Array.from(document.querySelectorAll("[data-app-card]"));
+const cards = tabs.map((tab) => document.getElementById(tab.getAttribute("aria-controls")));
+const steps = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 };
+
+function selectTab(tab, moveFocus) {
+  tabs.forEach((item, index) => {
+    const isActive = item === tab;
+
+    item.classList.toggle("is-active", isActive);
+    item.setAttribute("aria-selected", String(isActive));
+    item.tabIndex = isActive ? 0 : -1;
+    cards[index].hidden = !isActive;
+  });
+
+  if (moveFocus) {
+    tab.focus();
+  }
+}
 
 tabs.forEach((tab) => {
-  tab.addEventListener("click", () => {
-    const target = tab.dataset.target;
+  tab.addEventListener("click", () => selectTab(tab));
+});
 
-    tabs.forEach((item) => item.classList.toggle("is-active", item === tab));
-    cards.forEach((card) => card.classList.toggle("is-visible", card.id === target));
-  });
+tablist.addEventListener("keydown", (event) => {
+  const current = tabs.indexOf(document.activeElement);
+
+  if (current === -1) {
+    return;
+  }
+
+  let next;
+
+  if (event.key in steps) {
+    next = (current + steps[event.key] + tabs.length) % tabs.length;
+  } else if (event.key === "Home") {
+    next = 0;
+  } else if (event.key === "End") {
+    next = tabs.length - 1;
+  } else {
+    return;
+  }
+
+  event.preventDefault();
+  selectTab(tabs[next], true);
 });
 
 const canvas = document.querySelector("#code-canvas");
