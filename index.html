@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="Tibou.apps, vitrine des futures applications web de Tibou.">
+    <meta name="description" content="Tibou.apps, vitrine des projets et applications de Tibou.">
     <title>Tibou.apps</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -21,7 +21,7 @@
 
       <nav class="main-nav" aria-label="Sections">
         <a href="#studio">Studio</a>
-        <a href="#apps">Apps</a>
+        <a href="#projets">Projets</a>
         <a href="#roadmap">Roadmap</a>
         <a href="#profil">Profil</a>
       </nav>
@@ -30,13 +30,13 @@
     <main id="top">
       <section class="hero" id="studio" aria-labelledby="hero-title">
         <div class="hero-content">
-          <p class="eyebrow">Monokaï extended / web apps lab</p>
+          <p class="eyebrow">Monokaï extended / projects lab</p>
           <h1 id="hero-title">Tibou.apps</h1>
           <p class="hero-copy">
-            Une vitrine sombre, rapide et évolutive pour exposer mes futures applications web, du prototype utile au produit prêt à partager.
+            Une vitrine sombre, rapide et évolutive pour exposer mes projets, du jeu recodé de zéro au prototype prêt à partager.
           </p>
           <div class="hero-actions">
-            <a class="primary-action" href="#apps">Voir les apps</a>
+            <a class="primary-action" href="#projets">Voir les projets</a>
             <a class="secondary-action" href="#profil">Me présenter</a>
           </div>
         </div>
@@ -58,99 +58,83 @@
         </aside>
       </section>
 
-      <section class="apps-section" id="apps" aria-labelledby="apps-title">
+      <section class="apps-section" id="projets" aria-labelledby="apps-title">
         <div class="section-heading">
-          <p class="eyebrow">Applications</p>
-          <h2 id="apps-title">Menu des futures apps</h2>
+          <p class="eyebrow">Projets</p>
+          <h2 id="apps-title">Ce que je construis</h2>
         </div>
 
         <div class="app-layout">
-          <div class="app-menu" role="tablist" aria-orientation="vertical" aria-label="Menu des applications">
-            <button class="app-tab is-active" type="button" role="tab" id="tab-pulse" aria-controls="pulse" aria-selected="true">
+          <div class="app-menu" role="tablist" aria-orientation="vertical" aria-label="Liste des projets">
+            <button class="app-tab is-active" type="button" role="tab" id="tab-digijava" aria-controls="digijava" aria-selected="true">
               <span class="tab-icon">01</span>
               <span>
-                <strong>Pulseboard</strong>
-                <small>Tableaux de bord</small>
+                <strong>DigiJava</strong>
+                <small>Jeu / Remaster</small>
               </span>
             </button>
-            <button class="app-tab" type="button" role="tab" id="tab-forge" aria-controls="forge" aria-selected="false" tabindex="-1">
+            <button class="app-tab" type="button" role="tab" id="tab-isulte" aria-controls="isulte" aria-selected="false" tabindex="-1">
               <span class="tab-icon">02</span>
               <span>
-                <strong>Prompt Forge</strong>
-                <small>Outils IA</small>
-              </span>
-            </button>
-            <button class="app-tab" type="button" role="tab" id="tab-notes" aria-controls="notes" aria-selected="false" tabindex="-1">
-              <span class="tab-icon">03</span>
-              <span>
-                <strong>Focus Notes</strong>
-                <small>Productivité</small>
-              </span>
-            </button>
-            <button class="app-tab" type="button" role="tab" id="tab-vault" aria-controls="vault" aria-selected="false" tabindex="-1">
-              <span class="tab-icon">04</span>
-              <span>
-                <strong>Link Vault</strong>
-                <small>Collections</small>
+                <strong>Legend of Isulte</strong>
+                <small>Jeu / RPG</small>
               </span>
             </button>
           </div>
 
           <div class="app-stage">
-            <article class="app-card" id="pulse" role="tabpanel" aria-labelledby="tab-pulse" tabindex="0">
+            <article class="app-card" id="digijava" role="tabpanel" aria-labelledby="tab-digijava" tabindex="0">
+              <img class="project-shot" src="assets/digijava-placeholder.svg" width="1280" height="540" alt="Visuel provisoire de DigiJava : un Digimon dans un décor extérieur, avec la barre d’état du jeu.">
               <div class="app-card-header">
-                <span class="app-kicker">Analytics</span>
-                <span class="app-state">Concept</span>
+                <span class="app-kicker">Jeu · Remaster</span>
+                <span class="app-state">En développement</span>
               </div>
-              <h3>Pulseboard</h3>
-              <p>Un espace pour suivre métriques, objectifs et signaux importants dans une interface dense et lisible.</p>
-              <div class="metric-grid" aria-hidden="true">
-                <span><strong>84%</strong><small>uptime</small></span>
-                <span><strong>12</strong><small>widgets</small></span>
-                <span><strong>4.8</strong><small>score</small></span>
-              </div>
+              <h3>DigiJava</h3>
+              <p>
+                Digimon World, remasterisé. Les assets du jeu original sont repris, mais tout le reste est réécrit de zéro en Java&nbsp;: un moteur moderne et maintenable, de meilleurs graphismes, une vraie fluidité, du contenu supplémentaire et des correctifs sur ce que l’original avait laissé de côté.
+              </p>
+              <dl class="project-specs">
+                <div>
+                  <dt>Langage</dt>
+                  <dd>Java</dd>
+                </div>
+                <div>
+                  <dt>Base</dt>
+                  <dd>Digimon World</dd>
+                </div>
+                <div>
+                  <dt>Approche</dt>
+                  <dd>Réécriture complète</dd>
+                </div>
+              </dl>
+              <p class="project-repo">Dépôt privé — passage en open source prévu.</p>
             </article>
 
-            <article class="app-card" id="forge" role="tabpanel" aria-labelledby="tab-forge" tabindex="0" hidden>
+            <article class="app-card" id="isulte" role="tabpanel" aria-labelledby="tab-isulte" tabindex="0" hidden>
+              <img class="project-shot" src="assets/isulte-placeholder.svg" width="1280" height="540" alt="Visuel provisoire de Legend of Isulte : une carte en tuiles vue de dessus, avec une boîte de dialogue ouverte.">
               <div class="app-card-header">
-                <span class="app-kicker">IA</span>
-                <span class="app-state">Prototype</span>
+                <span class="app-kicker">Jeu · RPG</span>
+                <span class="app-state">Réécriture prévue</span>
               </div>
-              <h3>Prompt Forge</h3>
-              <p>Un atelier pour organiser, tester et améliorer des prompts réutilisables pour différents workflows.</p>
-              <div class="token-strip" aria-hidden="true">
-                <span>system</span>
-                <span>context</span>
-                <span>output</span>
-              </div>
-            </article>
-
-            <article class="app-card" id="notes" role="tabpanel" aria-labelledby="tab-notes" tabindex="0" hidden>
-              <div class="app-card-header">
-                <span class="app-kicker">Focus</span>
-                <span class="app-state">À venir</span>
-              </div>
-              <h3>Focus Notes</h3>
-              <p>Des notes courtes, actionnables et reliées aux projets en cours, pensées pour retrouver vite l’essentiel.</p>
-              <div class="note-lines" aria-hidden="true">
-                <span></span>
-                <span></span>
-                <span></span>
-              </div>
-            </article>
-
-            <article class="app-card" id="vault" role="tabpanel" aria-labelledby="tab-vault" tabindex="0" hidden>
-              <div class="app-card-header">
-                <span class="app-kicker">Curation</span>
-                <span class="app-state">Idée</span>
-              </div>
-              <h3>Link Vault</h3>
-              <p>Une collection privée ou publique de ressources web, classées par sujets, usages et niveaux de priorité.</p>
-              <div class="vault-stack" aria-hidden="true">
-                <span></span>
-                <span></span>
-                <span></span>
-              </div>
+              <h3>Legend of Isulte</h3>
+              <p>
+                Un RPG complet écrit en Java, sans aucune bibliothèque externe hormis Swing pour l’affichage. Mon premier projet vraiment poussé&nbsp;: multithreading, dialogues stockés en base de données, gestion des sprites et travail sur l’impression de mouvement. La prochaine étape est une réécriture sur un Java récent, en repensant notamment la couche multithread.
+              </p>
+              <dl class="project-specs">
+                <div>
+                  <dt>Langage</dt>
+                  <dd>Java / Swing</dd>
+                </div>
+                <div>
+                  <dt>Dépendances</dt>
+                  <dd>Aucune</dd>
+                </div>
+                <div>
+                  <dt>Plateformes</dt>
+                  <dd>Tout système Java</dd>
+                </div>
+              </dl>
+              <p class="project-repo">Dépôt privé — passage en open source prévu.</p>
             </article>
           </div>
         </div>
@@ -165,12 +149,12 @@
           <article>
             <span>Now</span>
             <h3>Vitrine</h3>
-            <p>Une base claire pour présenter chaque app avec son statut, son objectif et son identité.</p>
+            <p>Une base claire pour présenter chaque projet avec son statut, son objectif et son identité.</p>
           </article>
           <article>
             <span>Next</span>
             <h3>Démos</h3>
-            <p>Ajout de liens, captures, vidéos courtes et pages dédiées quand les premiers projets seront prêts.</p>
+            <p>Remplacement des visuels provisoires par de vraies captures, puis ajout de vidéos courtes et de pages dédiées.</p>
           </article>
           <article>
             <span>Later</span>
@@ -188,11 +172,11 @@
           <p class="eyebrow">Présentation</p>
           <h2 id="profile-title">Tibou</h2>
           <p>
-            Je construis des applications web avec une préférence pour les interfaces rapides, propres et utiles. Cette page servira de point d’entrée pour centraliser mes projets et montrer leur progression.
+            Je code des jeux et des applications, avec une préférence pour les interfaces rapides, propres et utiles — et pour les projets où il faut comprendre la mécanique en profondeur plutôt qu’empiler des dépendances. Cette page sert de point d’entrée pour centraliser mes projets et montrer leur progression.
           </p>
           <div class="profile-links">
             <a href="mailto:contact@tibou.apps">contact@tibou.apps</a>
-            <a href="#apps">Portfolio</a>
+            <a href="#projets">Portfolio</a>
           </div>
         </div>
       </section>

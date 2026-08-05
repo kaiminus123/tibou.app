@@ -326,6 +326,7 @@ h3 {
 .app-menu {
   display: grid;
   align-content: start;
+  align-self: start;
   gap: 8px;
   padding: 8px;
   border-radius: var(--radius);
@@ -429,6 +430,16 @@ h3 {
     linear-gradient(315deg, rgba(102, 217, 239, 0.15), transparent 36%);
 }
 
+.project-shot {
+  display: block;
+  width: 100%;
+  height: clamp(150px, 20vw, 230px);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--bg-deep);
+  object-fit: cover;
+}
+
 .app-card-header {
   display: flex;
   justify-content: space-between;
@@ -451,21 +462,18 @@ h3 {
   line-height: 1.6;
 }
 
-.metric-grid,
-.token-strip,
-.note-lines,
-.vault-stack {
+.project-specs {
   display: grid;
-  gap: 10px;
-  max-width: 520px;
-}
-
-.metric-grid {
   grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  max-width: 620px;
+  margin: 0;
 }
 
-.metric-grid span,
-.token-strip span {
+.project-specs > div {
+  display: grid;
+  align-content: center;
+  gap: 6px;
   min-height: 84px;
   padding: 14px;
   border: 1px solid var(--line);
@@ -473,76 +481,59 @@ h3 {
   background: rgba(21, 22, 18, 0.52);
 }
 
-.metric-grid strong,
-.metric-grid small {
-  display: block;
-}
-
-.metric-grid strong {
-  color: var(--green);
-  font-size: 30px;
-}
-
-.metric-grid small {
+.project-specs dt {
   color: var(--muted);
   font-family: var(--font-mono);
+  font-size: 13px;
+  text-transform: uppercase;
 }
 
-.token-strip {
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-}
-
-.token-strip span {
-  display: grid;
-  place-items: center;
-  min-height: 76px;
-  color: var(--yellow);
-  font-family: var(--font-mono);
+.project-specs dd {
+  margin: 0;
+  color: var(--green);
+  font-size: 19px;
   font-weight: 800;
+  line-height: 1.2;
 }
 
-.note-lines span {
-  display: block;
-  height: 20px;
-  border-radius: 5px;
-  background: linear-gradient(90deg, var(--violet), rgba(174, 129, 255, 0.12));
+.project-repo {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  margin: 0;
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 13px;
 }
 
-.note-lines span:nth-child(2) {
-  width: 82%;
-  background: linear-gradient(90deg, var(--blue), rgba(102, 217, 239, 0.12));
+.project-repo::before {
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  background: var(--orange);
+  content: "";
 }
 
-.note-lines span:nth-child(3) {
-  width: 64%;
-  background: linear-gradient(90deg, var(--green), rgba(166, 226, 46, 0.12));
-}
-
-.vault-stack {
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  align-items: end;
-  min-height: 150px;
-}
-
-.vault-stack span {
-  display: block;
+a.project-repo {
+  align-self: start;
+  min-height: 44px;
+  padding: 11px 15px;
   border: 1px solid var(--line);
   border-radius: var(--radius);
-  background: rgba(253, 151, 31, 0.18);
+  background: rgba(248, 248, 242, 0.08);
+  color: var(--text);
+  font-weight: 700;
 }
 
-.vault-stack span:nth-child(1) {
-  height: 88px;
+a.project-repo:hover,
+a.project-repo:focus-visible {
+  border-color: var(--green);
+  color: var(--green);
+  outline: none;
 }
 
-.vault-stack span:nth-child(2) {
-  height: 128px;
-  background: rgba(249, 38, 114, 0.17);
-}
-
-.vault-stack span:nth-child(3) {
-  height: 108px;
-  background: rgba(102, 217, 239, 0.14);
+a.project-repo::before {
+  background: var(--green);
 }
 
 .timeline {
@@ -656,8 +647,7 @@ h3 {
     width: 100%;
   }
 
-  .metric-grid,
-  .token-strip {
+  .project-specs {
     grid-template-columns: 1fr;
   }
 
