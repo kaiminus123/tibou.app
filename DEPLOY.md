@@ -29,7 +29,12 @@ Committer et pousser `master`. Tout doit être versionné, y compris `assets/`.
 - Source : **Deploy from a branch**
 - Branch : `master`, dossier `/ (root)`
 
-Le site est alors accessible sur `https://kaiminus123.github.io/tibou.apps/`. Vérifier que la page s'affiche correctement **avant** de brancher le domaine.
+⚠️ **Le fichier `CNAME` du dépôt change ce qui se passe ici.** GitHub le lit dès l'activation et fixe aussitôt le domaine personnalisé : `https://kaiminus123.github.io/tibou.apps/` **redirige** alors vers `https://tibou.app/`. Tant que le DNS de l'étape 5 n'est pas en place, cette adresse ne résout pas et le site semble cassé.
+
+Deux ordres possibles, au choix :
+
+- **Domaine déjà acheté et DNS configuré** → faire l'étape 5 avant celle-ci, puis activer Pages. Tout fonctionne d'un coup, au délai de certificat près.
+- **Domaine pas encore acheté** → supprimer `CNAME` du dépôt et pousser, activer Pages, valider sur `https://kaiminus123.github.io/tibou.apps/`, puis remettre `CNAME` le jour où le domaine est prêt. C'est la voie la plus rapide pour voir le site en ligne.
 
 ## 5. Configurer le DNS
 
