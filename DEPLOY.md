@@ -1,44 +1,55 @@
-# Mise en ligne — GitHub Pages + tibou.app
+# Mise en ligne
 
-Le site est statique et sans build : GitHub Pages sert le dépôt tel quel, aucune étape de compilation.
+Le site est statique et sans build : GitHub Pages sert le dépôt tel quel, aucune étape de compilation. Publier = pousser sur `master`.
 
-Les fichiers nécessaires sont déjà dans le dépôt (`CNAME`, `.nojekyll`, `assets/favicon.svg`, métadonnées Open Graph). Le reste se fait dans l'interface GitHub et chez le registrar — **dans cet ordre**.
+## Où on en est
 
-## 1. Acheter le domaine
+| Étape | État |
+| --- | --- |
+| Dépôt public | ✅ fait |
+| Contenu poussé sur `origin/master` | ✅ fait |
+| GitHub Pages activé | ⬜ à faire — étape 1 |
+| Domaine `tibou.app` acheté | ⬜ reporté |
+| DNS configuré | ⬜ reporté |
 
-`tibou.app` chez un registrar (OVH, Gandi, Porkbun, Cloudflare Registrar…). Compter 12–15 €/an. Vérifier la disponibilité avant tout le reste : rien ci-dessous n'a de sens si le nom est déjà pris.
+**Adresse de publication actuelle : `https://kaiminus123.github.io/tibou.apps/`**
 
-> `.apps` n'existe pas comme extension — ce n'est pas un TLD enregistré à l'IANA. Seul `.app` est valide.
+Le domaine personnalisé est volontairement reporté. Le fichier `CNAME` a donc été retiré du dépôt : tant qu'il y est, GitHub redirige l'adresse github.io vers `tibou.app`, qui ne résout pas — le site paraîtrait cassé. Tout est prêt pour le rebrancher, voir « Brancher le domaine » plus bas.
 
-## 2. Rendre le dépôt public
-
-`Settings` → `General` → `Danger Zone` → `Change repository visibility` → `Public`.
-
-Obligatoire : l'offre gratuite de GitHub Pages ne publie que depuis un dépôt public.
-
-Conséquence à connaître : le code devient lisible par tous, y compris `data-user` / `data-domain` du lien e-mail dans `index.html`. Le dispositif anti-spam reste efficace contre les robots qui parcourent le web, mais l'adresse devient trouvable via GitHub code search.
-
-## 3. Pousser la branche
-
-Committer et pousser `master`. Tout doit être versionné, y compris `assets/`.
-
-## 4. Activer Pages
+## 1. Activer GitHub Pages
 
 `Settings` → `Pages` → `Build and deployment` :
 
 - Source : **Deploy from a branch**
 - Branch : `master`, dossier `/ (root)`
 
-⚠️ **Le fichier `CNAME` du dépôt change ce qui se passe ici.** GitHub le lit dès l'activation et fixe aussitôt le domaine personnalisé : `https://kaiminus123.github.io/tibou.apps/` **redirige** alors vers `https://tibou.app/`. Tant que le DNS de l'étape 5 n'est pas en place, cette adresse ne résout pas et le site semble cassé.
+Compter une à deux minutes pour la première publication. Le site apparaît sur `https://kaiminus123.github.io/tibou.apps/`.
 
-Deux ordres possibles, au choix :
+Aucun chemin absolu n'est utilisé dans le HTML, le CSS ou le JS : le site fonctionne correctement servi depuis un sous-dossier.
 
-- **Domaine déjà acheté et DNS configuré** → faire l'étape 5 avant celle-ci, puis activer Pages. Tout fonctionne d'un coup, au délai de certificat près.
-- **Domaine pas encore acheté** → supprimer `CNAME` du dépôt et pousser, activer Pages, valider sur `https://kaiminus123.github.io/tibou.apps/`, puis remettre `CNAME` le jour où le domaine est prêt. C'est la voie la plus rapide pour voir le site en ligne.
+## 2. Vérifier
 
-## 5. Configurer le DNS
+- Les trois onglets projets basculent, au clic et aux flèches du clavier
+- Les six captures s'affichent, et le clic ouvre le PNG pleine taille
+- L'enveloppe ouvre bien le client mail
+- Le favicon apparaît dans l'onglet
+- L'aperçu du lien (Open Graph) en partageant l'URL sur une messagerie
 
-Chez le registrar, sur la zone de `tibou.app`. Valeurs officielles GitHub :
+---
+
+# Brancher le domaine, plus tard
+
+À faire le jour où `tibou.app` est acheté. **Dans cet ordre** — le DNS avant GitHub, sinon le site est injoignable entre les deux.
+
+> `.apps` n'existe pas comme extension : ce n'est pas un TLD enregistré à l'IANA. Seul `.app` est valide. Le dépôt et le dossier gardent le nom historique `tibou.apps`, sans incidence.
+
+## a. Acheter le domaine
+
+`tibou.app` chez un registrar (OVH, Gandi, Porkbun, Cloudflare Registrar…). Compter 12–15 €/an.
+
+## b. Configurer le DNS
+
+Sur la zone de `tibou.app`. Valeurs officielles GitHub :
 
 **Quatre enregistrements A** sur `@` (apex) :
 
@@ -64,21 +75,38 @@ Chez le registrar, sur la zone de `tibou.app`. Valeurs officielles GitHub :
 www  →  kaiminus123.github.io
 ```
 
-La propagation prend de quelques minutes à quelques heures.
+La propagation prend de quelques minutes à quelques heures. Attendre que `tibou.app` résolve avant l'étape suivante.
 
-## 6. Déclarer le domaine dans GitHub
+## c. Recréer le fichier CNAME
 
-`Settings` → `Pages` → `Custom domain` → `tibou.app` → `Save`.
+À la racine du dépôt, un fichier nommé `CNAME` (sans extension) contenant une seule ligne :
 
-GitHub vérifie le DNS. Le fichier `CNAME` du dépôt contient déjà `tibou.app` : ne pas le supprimer, c'est lui qui rend le réglage persistant.
+```
+tibou.app
+```
 
-## 7. Forcer HTTPS
+Puis committer et pousser. C'est lui qui rend le réglage persistant côté GitHub.
+
+## d. Déclarer le domaine dans GitHub
+
+`Settings` → `Pages` → `Custom domain` → `tibou.app` → `Save`. GitHub vérifie le DNS.
+
+## e. Forcer HTTPS
 
 `Settings` → `Pages` → cocher **Enforce HTTPS**, disponible une fois le certificat Let's Encrypt émis (jusqu'à 24 h après la validation DNS).
 
 ⚠️ **Ce n'est pas optionnel pour un `.app`** : l'extension est inscrite sur la liste HSTS preload des navigateurs, qui refusent toute connexion en HTTP. Tant que le certificat n'est pas émis, le domaine ne s'ouvrira pas du tout — c'est normal, il faut attendre, pas recommencer la configuration.
 
-## Après la mise en ligne
+## f. Mettre à jour les URL absolues
 
-- **Vérifier l'aperçu des liens** (Open Graph) en partageant l'URL sur une messagerie. L'image d'aperçu pointe volontairement sur le **PNG** `assets/digijava_main.png`, pas sur le WebP : tous les robots d'aperçu ne savent pas décoder le WebP, et ce fichier n'est chargé que par eux, jamais par les visiteurs.
-- Les URL Open Graph et `rel="canonical"` sont écrites en dur sur `https://tibou.app/` : **à corriger si le domaine change**.
+Trois balises de `index.html` sont écrites en dur sur l'adresse de publication et doivent passer de `https://kaiminus123.github.io/tibou.apps/` à `https://tibou.app/` :
+
+```html
+<link rel="canonical" href="…">
+<meta property="og:url" content="…">
+<meta property="og:image" content="…assets/digijava_main.png">
+```
+
+Les laisser sur l'ancienne adresse casserait l'aperçu des liens partagés et indiquerait aux moteurs de recherche une page canonique qui n'est plus la bonne.
+
+L'image d'aperçu pointe volontairement sur le **PNG**, pas sur le WebP : tous les robots d'aperçu ne savent pas décoder le WebP, et ce fichier n'est chargé que par eux, jamais par les visiteurs.

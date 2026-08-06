@@ -16,7 +16,8 @@ Trois fichiers, aucune dépendance, aucun build, aucun framework :
 | `styles.css` | Toute la mise en forme, variables CSS dans `:root` |
 | `script.js` | Onglets accessibles + animation canvas de fond |
 | `assets/` | Visuels des projets et favicon |
-| `CNAME`, `.nojekyll` | Configuration GitHub Pages — voir [DEPLOY.md](DEPLOY.md) |
+| `.nojekyll` | Configuration GitHub Pages — voir [DEPLOY.md](DEPLOY.md) |
+| `tools/` | Outil de compression des images, hors site |
 
 Ouvrir `index.html` dans un navigateur suffit pour un aperçu visuel, **mais `script.js` ne s'exécute pas** en `file://` selon le contexte. Pour tester le comportement, servir le dossier :
 
@@ -171,8 +172,10 @@ Mécanique, dans `script.js` :
 
 Ne pas remettre l'adresse en dur « pour simplifier » : ça annule tout le dispositif. Pour la changer, modifier `data-user` et `data-domain` dans `index.html`. Le profil GitHub est public mais n'expose aucun dépôt public pour l'instant, les deux projets étant volontairement privés.
 
-Le site n'est pas encore en ligne, mais tout ce qui dépend du dépôt est prêt : `CNAME`, `.nojekyll`, favicon SVG et métadonnées Open Graph. La procédure restante — achat du domaine, passage du dépôt en public, DNS, activation de Pages — est décrite pas à pas dans [DEPLOY.md](DEPLOY.md).
+Le dépôt est public et tout est poussé. Reste à activer GitHub Pages — voir [DEPLOY.md](DEPLOY.md).
 
-Cible : **GitHub Pages** sur le domaine **`tibou.app`**. Attention, `.apps` n'est pas un TLD valide ; les URL absolues (`og:url`, `og:image`, `rel="canonical"`) sont écrites en dur sur `https://tibou.app/` et sont à corriger si le domaine change.
+**Adresse de publication : `https://kaiminus123.github.io/tibou.apps/`.** Le domaine `tibou.app` est reporté (pas encore acheté), donc le fichier `CNAME` a été **retiré du dépôt** : sa présence ferait rediriger l'adresse github.io vers un domaine qui ne résout pas. Ne pas le recréer avant que le DNS soit en place.
+
+Trois balises de `index.html` contiennent l'adresse de publication en dur — `rel="canonical"`, `og:url`, `og:image`. **Elles sont à mettre à jour en même temps que le domaine**, sinon l'aperçu des liens partagés casse et la page canonique déclarée devient fausse. La procédure est dans DEPLOY.md.
 
 Les images sont optimisées : **2 406 Ko de PNG → 317 Ko de WebP affichés** (–87 %). Les PNG restent dans le dépôt comme cibles des liens plein écran.
