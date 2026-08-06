@@ -2,7 +2,9 @@
 
 Portfolio personnel — vitrine de mes projets.
 
-> Le site s'appelle **tibou.app**. Le dépôt et le dossier gardent le nom historique `tibou.apps` — `.apps` n'existe pas comme extension de domaine, d'où le renommage du site seul.
+**En ligne : <https://kaiminus123.github.io/tibou.apps/>**
+
+> `Tibou.app` est le nom affiché sur le site. Le dépôt et le dossier gardent le nom historique `tibou.apps`, qu'on retrouve dans l'adresse de publication.
 
 Site statique : trois fichiers, aucune dépendance, aucune étape de build. Ouvrir `index.html` suffit pour un aperçu, servir le dossier pour tester le JavaScript.
 
@@ -22,4 +24,4 @@ Les dépôts de ces projets sont privés pour l'instant.
 
 ## Mise en ligne
 
-GitHub Pages sur `tibou.app` — procédure détaillée dans [DEPLOY.md](DEPLOY.md).
+GitHub Pages, servi depuis la racine de `master` — publier revient à pousser. Détails dans [DEPLOY.md](DEPLOY.md).

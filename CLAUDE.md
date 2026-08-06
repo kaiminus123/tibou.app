@@ -2,7 +2,7 @@
 
 Site vitrine personnel présentant les projets de Tibou (jeux Java, applications). Site **statique**, en français, thème sombre Monokai.
 
-⚠️ **Deux noms à ne pas confondre.** Le site s'appelle **`tibou.app`** — c'est ce qui s'affiche partout dans la page et le domaine visé. Le **dépôt et le dossier** s'appellent encore `tibou.apps`, nom historique conservé : `.apps` n'est pas un TLD valide, seul le site a été renommé. Les chemins (`serve … tibou.apps`, `kaiminus123.github.io/tibou.apps/`) gardent donc le `s`.
+⚠️ **Deux noms à ne pas confondre.** La marque affichée dans la page est **`Tibou.app`** (titre, logo, `<h1>`, Open Graph). Le **dépôt et le dossier** s'appellent `tibou.apps`, et c'est aussi ce qui figure dans l'adresse de publication. Les chemins (`serve … tibou.apps`, `kaiminus123.github.io/tibou.apps/`) gardent donc le `s`. Ce n'est pas une incohérence à corriger : `Tibou.app` est un nom de marque, pas un domaine — le site n'en utilise aucun.
 
 Le vocabulaire visible parle de **projets**, pas d'« apps » ni d'« applications web » : le portfolio héberge aussi bien des jeux desktop que du web. Les noms de classes et de fichiers, eux, ont gardé le préfixe historique `app-` (`.app-card`, `.app-tab`, `.apps-section`) — c'est purement interne, ne pas s'en servir comme guide pour le contenu rédactionnel.
 
@@ -174,8 +174,8 @@ Ne pas remettre l'adresse en dur « pour simplifier » : ça annule tout le disp
 
 Le dépôt est public et tout est poussé. Reste à activer GitHub Pages — voir [DEPLOY.md](DEPLOY.md).
 
-**Adresse de publication : `https://kaiminus123.github.io/tibou.apps/`.** Le domaine `tibou.app` est reporté (pas encore acheté), donc le fichier `CNAME` a été **retiré du dépôt** : sa présence ferait rediriger l'adresse github.io vers un domaine qui ne résout pas. Ne pas le recréer avant que le DNS soit en place.
+**Adresse de publication : `https://kaiminus123.github.io/tibou.apps/`.** Pas de domaine personnalisé, c'est un choix assumé : **ne jamais créer de fichier `CNAME`** à la racine, sa seule présence ferait rediriger cette adresse vers un domaine inexistant.
 
-Trois balises de `index.html` contiennent l'adresse de publication en dur — `rel="canonical"`, `og:url`, `og:image`. **Elles sont à mettre à jour en même temps que le domaine**, sinon l'aperçu des liens partagés casse et la page canonique déclarée devient fausse. La procédure est dans DEPLOY.md.
+Trois balises de `index.html` contiennent cette adresse en dur — `rel="canonical"`, `og:url`, `og:image`. À corriger uniquement si l'adresse change (renommage du dépôt), sinon l'aperçu des liens partagés casse.
 
 Les images sont optimisées : **2 406 Ko de PNG → 317 Ko de WebP affichés** (–87 %). Les PNG restent dans le dépôt comme cibles des liens plein écran.
