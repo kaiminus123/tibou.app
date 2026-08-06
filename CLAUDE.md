@@ -1,6 +1,8 @@
-# tibou.apps
+# tibou.app
 
 Site vitrine personnel présentant les projets de Tibou (jeux Java, applications). Site **statique**, en français, thème sombre Monokai.
+
+⚠️ **Deux noms à ne pas confondre.** Le site s'appelle **`tibou.app`** — c'est ce qui s'affiche partout dans la page et le domaine visé. Le **dépôt et le dossier** s'appellent encore `tibou.apps`, nom historique conservé : `.apps` n'est pas un TLD valide, seul le site a été renommé. Les chemins (`serve … tibou.apps`, `kaiminus123.github.io/tibou.apps/`) gardent donc le `s`.
 
 Le vocabulaire visible parle de **projets**, pas d'« apps » ni d'« applications web » : le portfolio héberge aussi bien des jeux desktop que du web. Les noms de classes et de fichiers, eux, ont gardé le préfixe historique `app-` (`.app-card`, `.app-tab`, `.apps-section`) — c'est purement interne, ne pas s'en servir comme guide pour le contenu rédactionnel.
 
@@ -13,7 +15,8 @@ Trois fichiers, aucune dépendance, aucun build, aucun framework :
 | `index.html` | Page unique, 4 sections ancrées (`#studio`, `#projets`, `#roadmap`, `#profil`) |
 | `styles.css` | Toute la mise en forme, variables CSS dans `:root` |
 | `script.js` | Onglets accessibles + animation canvas de fond |
-| `assets/` | Visuels des projets (SVG pour l'instant) |
+| `assets/` | Visuels des projets et favicon |
+| `CNAME`, `.nojekyll` | Configuration GitHub Pages — voir [DEPLOY.md](DEPLOY.md) |
 
 Ouvrir `index.html` dans un navigateur suffit pour un aperçu visuel, **mais `script.js` ne s'exécute pas** en `file://` selon le contexte. Pour tester le comportement, servir le dossier :
 
@@ -53,7 +56,7 @@ Implémentation du pattern ARIA « tabs » — à respecter si des projets sont 
 
 Chaque `.app-card` suit la même structure — s'y tenir pour que les fiches restent comparables :
 
-1. `<img class="project-shot">` : visuel du projet, en bandeau haut
+1. `<div class="project-gallery">` : les visuels du projet, en haut — **ou** `<figure class="project-code">` pour un projet sans interface (voir plus bas)
 2. `.app-card-header` : `.app-kicker` (catégorie, ex. « Jeu · RPG ») + `.app-state` (statut, ex. « En développement »)
 3. `<h3>` : nom du projet
 4. `<p>` : description en un paragraphe, à la première personne
@@ -67,15 +70,62 @@ Le `.project-repo` a deux formes, distinguées par le sélecteur `a.project-repo
 
 Basculer de l'un à l'autre = changer la balise et le texte, aucun CSS à toucher. **Ne pas mettre de lien vers un dépôt privé** : il renverrait un 404 aux visiteurs.
 
-## Visuels des projets
+## Galerie de captures
 
-Les fichiers vivent dans `assets/`, un par projet, nommés `<projet>-placeholder.svg` tant qu'ils sont provisoires.
+Les visuels vivent dans `assets/`, nommés `<projet>_<sujet>.png` (ou `<projet>-placeholder.svg` tant qu'ils sont provisoires). La galerie est un **ruban horizontal** : elle garde une hauteur constante quel que soit le nombre de captures, ce qui permet d'en ajouter sans revoir la mise en page.
 
-- **Format de référence : 1280 × 540** (ratio ~2.37). Toujours renseigner `width="1280" height="540"` sur la balise `<img>` pour réserver la place et éviter le décalage au chargement.
-- Le CSS applique `object-fit: cover` sur une hauteur `clamp(150px, 20vw, 230px)`. Le recadrage rogne **verticalement sur grand écran et horizontalement sur mobile** — garder tout élément important dans la zone centrale, en gros `x ∈ [120, 1160]` et `y ∈ [40, 500]`. C'est pour ça que le badge « VISUEL PROVISOIRE » est en haut au centre : c'est le seul endroit sûr dans les deux sens.
-- Les SVG **ne peuvent pas lire les variables CSS de la page** (ils sont chargés via `<img>`, donc dans un document séparé) : les couleurs Monokai y sont écrites en dur. Si la palette de `:root` change, penser à répercuter dans `assets/`.
-- Chaque visuel provisoire doit afficher le badge « VISUEL PROVISOIRE » — c'est ce qui empêche de croire à une vraie capture.
-- Le `alt` décrit la scène et commence par « Visuel provisoire de… ». **Le réécrire en même temps qu'on remplace l'image** par une vraie capture.
+Structure d'un item :
+
+```html
+<figure>
+  <a href="assets/<fichier>" target="_blank" rel="noopener">
+    <img src="assets/<fichier>" width="<W>" height="<H>" loading="lazy" alt="…">
+  </a>
+  <figcaption>Ce que la capture montre</figcaption>
+</figure>
+```
+
+Règles :
+
+- **Aucun recadrage.** Les captures ont des ratios très différents (1.21 pour le jeu, 2.06 pour l'éditeur) ; le CSS fixe la hauteur (`clamp(190px, 27vw, 320px)`) et laisse la largeur suivre. Chaque figure occupe donc exactement la place de son image. Ne pas repasser en `object-fit: cover` : ça couperait la barre d'outils de l'éditeur.
+- **Deux fichiers par capture** : le PNG d'origine, conservé intact, et un WebP d'affichage généré par `tools/compress-images.py`. Le `<img src>` pointe sur le **WebP**, le `<a href>` sur le **PNG**. Ne jamais afficher le PNG directement.
+- **Toujours renseigner `width` et `height`** avec les dimensions du **WebP**, pas du PNG — sinon le navigateur réserve la mauvaise place et la page saute au chargement. Le script les affiche en fin d'exécution.
+- `loading="lazy"` sur toutes les images : les captures sont sous la ligne de flottaison.
+- Le lien `target="_blank"` vers le PNG d'origine est le seul moyen de lire les détails (l'éditeur est affiché à ~34 % de sa taille réelle). Le garder sur toute capture qui contient du texte ou de l'interface.
+
+### Régénérer les WebP
+
+`python tools/compress-images.py` dans un venv avec Pillow — voir l'en-tête du script. Deux régimes selon la capture :
+
+| Type | Traitement | Pourquoi |
+| --- | --- | --- |
+| Scène (jeu, éditeur) | WebP lossy q82, réduit à 640 px de haut / 1200 de large | Gain énorme, aucune perte visible à la taille d'affichage |
+| Capture de code | WebP **lossless**, taille d'origine | Le texte doit rester net. Ces fichiers sont petits : le lossless coûte moins cher que le lossy redimensionné |
+
+Une nouvelle capture de code doit être ajoutée à l'ensemble `LOSSLESS` du script, sinon son texte sera rééchantillonné.
+
+Le script ne fait pas partie du site : **il n'y a toujours aucune étape de build pour publier**.
+- La `<figcaption>` dit **ce qu'on regarde**, pas le nom du projet — c'est ce qui distingue « le moteur de jeu » de « l'éditeur de cartes ».
+- Le conteneur porte `tabindex="0"` et `role="group"` : c'est ce qui rend le ruban défilable au clavier (obligatoire, WCAG 2.1.1). Ne pas l'enlever.
+- La première capture doit être la plus parlante : c'est celle qu'on voit sans défiler.
+
+### Extraits de code
+
+`<figure class="project-code">` — un `<pre><code>` plus une `<figcaption>` qui dit ce que l'extrait démontre. C'est du vrai texte : sélectionnable, lisible par un lecteur d'écran, et 0 Ko.
+
+À utiliser **en complément** d'une galerie de captures de code, jamais en doublon : sur la fiche EasyCRUD les captures montrent la classe abstraite et un contrôleur vide, l'extrait montre la surcharge, qui n'apparaît sur aucune des deux. Garder l'extrait court — une capture de code est illisible en petit, un `<pre>` de plus de ~10 lignes déséquilibre la fiche.
+
+Coloration syntaxique, à la main, dans l'idiome déjà utilisé par le panneau `workspace.ts` du hero :
+
+| Balise | Rôle | Couleur |
+| --- | --- | --- |
+| `<i>` | mot-clé, annotation | `--pink` |
+| `<b>` | chaîne, littéral | `--yellow` |
+| `<span class="code-comment">` | commentaire | `--muted` |
+
+Le reste du code hérite de `--blue`. Penser à échapper les génériques (`&lt;`, `&gt;`). Le `<pre>` a son propre `overflow-x: auto` : c'est lui qui défile sur mobile, jamais la page.
+
+Pour les **visuels provisoires** (SVG dessinés à la main) : format 1280 × 540, badge « VISUEL PROVISOIRE » en haut au centre, `alt` commençant par « Visuel provisoire de… ». Les SVG chargés via `<img>` **ne peuvent pas lire les variables CSS de la page** — les couleurs Monokai y sont écrites en dur, à répercuter si `:root` change. `assets/digijava-placeholder.svg` n'est plus utilisé mais sert de gabarit pour les prochains.
 
 ## Polices
 
@@ -83,15 +133,46 @@ Les fichiers vivent dans `assets/`, un par projet, nommés `<projet>-placeholder
 
 ## État actuel
 
-Deux projets réels sont présentés (les 4 apps placeholder d'origine ont été supprimées) :
+Trois projets réels sont présentés (les 4 apps placeholder d'origine ont été supprimées) :
 
 | Projet | Nature | Dépôt |
 | --- | --- | --- |
 | **DigiJava** | Digimon World remasterisé, réécrit intégralement en Java à partir des assets originaux | `kaiminus123/Digimon-World---Java-Edition` — privé, ouverture prévue |
 | **Legend of Isulte** | RPG en Java pur (Swing seul), multithreading, dialogues en base de données ; réécriture prévue sur un Java récent | `kaiminus123/Isulte` — privé |
+| **EasyCRUD** | Bibliothèque Spring Boot : `AbstractController<D, E>` fournit les cinq endpoints REST à partir du DTO et de l'entité, chacun surchargeable | aucun dépôt publié |
 
-Les deux dépôts sont volontairement privés, donc aucun lien n'est publié (voir « Anatomie d'une fiche projet » pour les passer en lien quand ils s'ouvriront).
+Aucun lien de dépôt n'est publié pour l'instant (voir « Anatomie d'une fiche projet » pour les passer en lien le moment venu).
 
-Les deux visuels de `assets/` sont **provisoires** : ce sont des scènes dessinées à la main en SVG, pas des captures du jeu. À remplacer par de vraies captures dès que possible.
+Le contenu de la fiche EasyCRUD reprend l'API réelle visible sur les captures : `AbstractController<D, E> implements IController<D, E>`, un `ICrudService` injecté, et les signatures `getAll`, `get`, `create`, `update`, `delete`. **Si l'API bouge, corriger l'extrait de code de la fiche en même temps** — c'est le seul endroit du site qui affirme quelque chose de vérifiable sur le code.
 
-Points ouverts non traités : aucun déploiement configuré (pas de workflow GitHub Pages), pas de favicon ni de métadonnées Open Graph, et `contact@tibou.apps` n'est pas une adresse vérifiée.
+Côté visuels, les deux projets ont de vraies captures :
+
+- **DigiJava** : `digijava_main.png` (moteur de jeu) et `digijava_editor.png` (éditeur de cartes). D'autres suivront, dont la modélisation des Digimon.
+- **Legend of Isulte** : `isulte_menu.png` (écran-titre) et `isulte_main.png` (village en jeu).
+
+Les placeholders SVG ne sont plus référencés ; ils restent versionnés comme gabarits pour un futur projet sans capture.
+
+⚠️ Les quatre PNG pèsent **~2,3 Mo au total**, les deux DigiJava à eux seuls ~1,5 Mo, pour un affichage à environ un tiers de leur taille réelle. Avant de mettre en ligne, prévoir des versions allégées (WebP ou PNG redimensionnés) et garder le fichier d'origine comme cible du lien `target="_blank"`.
+
+Les coordonnées de la section Profil sont réelles : `thibaut.harle@hotmail.fr`, `github.com/kaiminus123` et le profil LinkedIn. L'URL LinkedIn contient un `é` encodé en `%C3%A9` — **ne pas le « corriger »** en caractère littéral.
+
+### Le lien e-mail
+
+L'adresse **n'apparaît nulle part dans les fichiers servis** — ni en texte visible, ni dans un `href`, ni dans `script.js`. C'est volontaire, contre les robots à spam.
+
+Le lien est une enveloppe SVG (`.icon-link`) avec `aria-label` et `title` pour le nom accessible — un lien sans texte visible a besoin des deux, ne pas les retirer.
+
+Mécanique, dans `script.js` :
+
+- Le HTML porte `href="#profil"` (inoffensif) et l'adresse coupée en deux, `data-user` + `data-domain`. Aucune expression régulière cherchant `…@….…` ne trouve quoi que ce soit.
+- `revealMail()` recompose le `mailto:` et l'installe, **à la première interaction seulement** : `pointerenter`, `focus`, `touchstart` ou `click`. Un robot qui charge la page, même en exécutant le JavaScript, n'obtient rien tant qu'il n'interagit pas.
+- `click` est le filet de sécurité : le gestionnaire s'exécute avant l'action par défaut du navigateur, donc le `href` est déjà bon au moment de la navigation. Il doit rester **enregistré en premier** sur l'élément.
+- La fonction est idempotente (elle sort si `data-user` a disparu) : les quatre évènements peuvent se déclencher à la suite sans dommage.
+
+Ne pas remettre l'adresse en dur « pour simplifier » : ça annule tout le dispositif. Pour la changer, modifier `data-user` et `data-domain` dans `index.html`. Le profil GitHub est public mais n'expose aucun dépôt public pour l'instant, les deux projets étant volontairement privés.
+
+Le site n'est pas encore en ligne, mais tout ce qui dépend du dépôt est prêt : `CNAME`, `.nojekyll`, favicon SVG et métadonnées Open Graph. La procédure restante — achat du domaine, passage du dépôt en public, DNS, activation de Pages — est décrite pas à pas dans [DEPLOY.md](DEPLOY.md).
+
+Cible : **GitHub Pages** sur le domaine **`tibou.app`**. Attention, `.apps` n'est pas un TLD valide ; les URL absolues (`og:url`, `og:image`, `rel="canonical"`) sont écrites en dur sur `https://tibou.app/` et sont à corriger si le domaine change.
+
+Les images sont optimisées : **2 406 Ko de PNG → 317 Ko de WebP affichés** (–87 %). Les PNG restent dans le dépôt comme cibles des liens plein écran.

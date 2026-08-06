@@ -45,6 +45,22 @@ tablist.addEventListener("keydown", (event) => {
   selectTab(tabs[next], true);
 });
 
+const mailLink = document.querySelector("#mail-link");
+
+function revealMail() {
+  if (!mailLink.dataset.user) {
+    return;
+  }
+
+  mailLink.href = `mailto:${mailLink.dataset.user}@${mailLink.dataset.domain}`;
+  mailLink.removeAttribute("data-user");
+  mailLink.removeAttribute("data-domain");
+}
+
+["pointerenter", "focus", "touchstart", "click"].forEach((type) => {
+  mailLink.addEventListener(type, revealMail);
+});
+
 const canvas = document.querySelector("#code-canvas");
 const context = canvas.getContext("2d");
 const tokens = ["const", "app", "=>", "{}", "UI", "build", "ship", "web", "async", "route", "#f92672", "#a6e22e"];

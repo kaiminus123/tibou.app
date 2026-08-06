@@ -239,6 +239,18 @@ h3 {
   color: var(--text);
 }
 
+.profile-links a:hover,
+.profile-links a:focus-visible {
+  border-color: var(--green);
+  color: var(--green);
+  outline: none;
+}
+
+.profile-links .icon-link {
+  width: 44px;
+  padding-inline: 0;
+}
+
 .status-panel {
   overflow: hidden;
   border-radius: var(--radius);
@@ -430,14 +442,86 @@ h3 {
     linear-gradient(315deg, rgba(102, 217, 239, 0.15), transparent 36%);
 }
 
-.project-shot {
+.project-gallery {
+  display: flex;
+  gap: 12px;
+  overflow-x: auto;
+  padding-bottom: 8px;
+  scroll-snap-type: x proximity;
+  overscroll-behavior-x: contain;
+}
+
+.project-gallery:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 4px;
+}
+
+.project-gallery figure {
+  display: grid;
+  flex: 0 0 auto;
+  gap: 8px;
+  max-width: 100%;
+  margin: 0;
+  scroll-snap-align: start;
+}
+
+.project-gallery img {
   display: block;
-  width: 100%;
-  height: clamp(150px, 20vw, 230px);
+  width: auto;
+  max-width: 100%;
+  height: clamp(190px, 27vw, 320px);
   border: 1px solid var(--line);
   border-radius: var(--radius);
   background: var(--bg-deep);
-  object-fit: cover;
+  object-fit: contain;
+}
+
+.project-gallery a:hover img,
+.project-gallery a:focus-visible img {
+  border-color: var(--green);
+  outline: none;
+}
+
+.project-gallery figcaption,
+.project-code figcaption {
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+.project-code {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+}
+
+.project-code pre {
+  overflow-x: auto;
+  margin: 0;
+  padding: clamp(16px, 2.5vw, 24px);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: rgba(21, 22, 18, 0.62);
+  color: var(--blue);
+  font-family: var(--font-mono);
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.project-code i {
+  color: var(--pink);
+  font-style: normal;
+}
+
+.project-code b {
+  color: var(--yellow);
+  font-weight: 700;
+}
+
+.project-code .code-comment {
+  color: var(--muted);
+  opacity: 0.75;
 }
 
 .app-card-header {
@@ -643,7 +727,7 @@ a.project-repo::before {
   }
 
   .hero-actions a,
-  .profile-links a {
+  .profile-links a:not(.icon-link) {
     width: 100%;
   }
 

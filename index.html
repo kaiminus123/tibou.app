@@ -3,8 +3,20 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="Tibou.apps, vitrine des projets et applications de Tibou.">
-    <title>Tibou.apps</title>
+    <meta name="description" content="Tibou.app, vitrine des projets et applications de Tibou.">
+    <title>Tibou.app</title>
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+    <link rel="canonical" href="https://tibou.app/">
+
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Tibou.app">
+    <meta property="og:title" content="Tibou.app">
+    <meta property="og:description" content="Vitrine des projets de Tibou : DigiJava, Legend of Isulte et EasyCRUD.">
+    <meta property="og:url" content="https://tibou.app/">
+    <meta property="og:image" content="https://tibou.app/assets/digijava_main.png">
+    <meta property="og:image:alt" content="Le moteur de DigiJava affichant une zone de village en vue isométrique.">
+    <meta property="og:locale" content="fr_FR">
+    <meta name="twitter:card" content="summary_large_image">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;800&family=JetBrains+Mono:wght@400;700;800&display=swap">
@@ -14,9 +26,9 @@
     <canvas id="code-canvas" aria-hidden="true"></canvas>
 
     <header class="site-header">
-      <a class="brand" href="#top" aria-label="Tibou.apps">
+      <a class="brand" href="#top" aria-label="Tibou.app">
         <span class="brand-mark">{}</span>
-        <span>Tibou<span class="brand-dot">.</span>apps</span>
+        <span>Tibou<span class="brand-dot">.</span>app</span>
       </a>
 
       <nav class="main-nav" aria-label="Sections">
@@ -31,7 +43,7 @@
       <section class="hero" id="studio" aria-labelledby="hero-title">
         <div class="hero-content">
           <p class="eyebrow">Monokaï extended / projects lab</p>
-          <h1 id="hero-title">Tibou.apps</h1>
+          <h1 id="hero-title">Tibou.app</h1>
           <p class="hero-copy">
             Une vitrine sombre, rapide et évolutive pour exposer mes projets, du jeu recodé de zéro au prototype prêt à partager.
           </p>
@@ -51,7 +63,7 @@
           <div class="code-preview" aria-hidden="true">
             <span><i>const</i> portfolio = {</span>
             <span>&nbsp;&nbsp;theme: <b>"monokai"</b>,</span>
-            <span>&nbsp;&nbsp;sections: [<b>"apps"</b>, <b>"profil"</b>],</span>
+            <span>&nbsp;&nbsp;sections: [<b>"projets"</b>, <b>"profil"</b>],</span>
             <span>&nbsp;&nbsp;status: <b>"building"</b></span>
             <span>};</span>
           </div>
@@ -80,11 +92,31 @@
                 <small>Jeu / RPG</small>
               </span>
             </button>
+            <button class="app-tab" type="button" role="tab" id="tab-easycrud" aria-controls="easycrud" aria-selected="false" tabindex="-1">
+              <span class="tab-icon">03</span>
+              <span>
+                <strong>EasyCRUD</strong>
+                <small>Web / Bibliothèque</small>
+              </span>
+            </button>
           </div>
 
           <div class="app-stage">
             <article class="app-card" id="digijava" role="tabpanel" aria-labelledby="tab-digijava" tabindex="0">
-              <img class="project-shot" src="assets/digijava-placeholder.svg" width="1280" height="540" alt="Visuel provisoire de DigiJava : un Digimon dans un décor extérieur, avec la barre d’état du jeu.">
+              <div class="project-gallery" role="group" aria-label="Captures de DigiJava, faites défiler horizontalement" tabindex="0">
+                <figure>
+                  <a href="assets/digijava_main.png" target="_blank" rel="noopener">
+                    <img src="assets/digijava_main.webp" width="773" height="640" loading="lazy" alt="Le moteur de DigiJava affichant une zone de village en vue isométrique : cabanes, champ cultivé et étendue d’eau. Un rectangle rouge tient lieu de personnage joueur.">
+                  </a>
+                  <figcaption>Le moteur de jeu — le personnage est encore un placeholder</figcaption>
+                </figure>
+                <figure>
+                  <a href="assets/digijava_editor.png" target="_blank" rel="noopener">
+                    <img src="assets/digijava_editor.webp" width="1200" height="583" loading="lazy" alt="L’éditeur de cartes de DigiJava : une barre d’outils (Background, Fragment, Place, Delete, Outlines, Save), la carte city_start.json chargée avec ses 11 fragments, et la planche des fragments découpés en bas.">
+                  </a>
+                  <figcaption>L’éditeur de cartes — découpe des fragments et placement</figcaption>
+                </figure>
+              </div>
               <div class="app-card-header">
                 <span class="app-kicker">Jeu · Remaster</span>
                 <span class="app-state">En développement</span>
@@ -111,7 +143,20 @@
             </article>
 
             <article class="app-card" id="isulte" role="tabpanel" aria-labelledby="tab-isulte" tabindex="0" hidden>
-              <img class="project-shot" src="assets/isulte-placeholder.svg" width="1280" height="540" alt="Visuel provisoire de Legend of Isulte : une carte en tuiles vue de dessus, avec une boîte de dialogue ouverte.">
+              <div class="project-gallery" role="group" aria-label="Captures de Legend of Isulte, faites défiler horizontalement" tabindex="0">
+                <figure>
+                  <a href="assets/isulte_menu.png" target="_blank" rel="noopener">
+                    <img src="assets/isulte_menu.webp" width="639" height="640" loading="lazy" alt="L’écran-titre de Legend of Isulte : un paysage peint de montagnes et de prairie, le titre calligraphié, et le menu Nouvelle partie / Charger partie / Options / Crédits.">
+                  </a>
+                  <figcaption>L’écran-titre — mention « alpha version » en bas</figcaption>
+                </figure>
+                <figure>
+                  <a href="assets/isulte_main.png" target="_blank" rel="noopener">
+                    <img src="assets/isulte_main.webp" width="633" height="640" loading="lazy" alt="Legend of Isulte en jeu : un village vu de dessus, maisons en pierre, cordes à linge, meules de foin et puits. Le personnage joueur est au centre, un villageois un peu plus haut.">
+                  </a>
+                  <figcaption>Une zone de village — joueur et PNJ à l’écran</figcaption>
+                </figure>
+              </div>
               <div class="app-card-header">
                 <span class="app-kicker">Jeu · RPG</span>
                 <span class="app-state">Réécriture prévue</span>
@@ -135,6 +180,54 @@
                 </div>
               </dl>
               <p class="project-repo">Dépôt privé — passage en open source prévu.</p>
+            </article>
+
+            <article class="app-card" id="easycrud" role="tabpanel" aria-labelledby="tab-easycrud" tabindex="0" hidden>
+              <div class="project-gallery" role="group" aria-label="Extraits de code d’EasyCRUD, faites défiler horizontalement" tabindex="0">
+                <figure>
+                  <a href="assets/EasyCrud_controller.png" target="_blank" rel="noopener">
+                    <img src="assets/EasyCrud_controller.webp" width="544" height="165" loading="lazy" alt="Le code d’un contrôleur concret : ArticleController, annoté @RestController et @RequestMapping(&quot;/articles&quot;), étend AbstractController&lt;ArticleDto, Article&gt;. Son corps est vide.">
+                  </a>
+                  <figcaption>Un contrôleur concret — corps vide, CRUD complet</figcaption>
+                </figure>
+                <figure>
+                  <a href="assets/EasyCrud_abstract.png" target="_blank" rel="noopener">
+                    <img src="assets/EasyCrud_abstract.webp" width="791" height="709" loading="lazy" alt="Le code de la classe AbstractController : elle injecte un ICrudService et définit les cinq endpoints — getAll, get par identifiant, create, update, et delete qui renvoie un statut 204.">
+                  </a>
+                  <figcaption>La classe abstraite — les cinq endpoints fournis</figcaption>
+                </figure>
+              </div>
+              <div class="app-card-header">
+                <span class="app-kicker">Web · Bibliothèque</span>
+                <span class="app-state">Prototype</span>
+              </div>
+              <h3>EasyCRUD</h3>
+              <p>
+                Une brique pour Spring Boot&nbsp;: un contrôleur abstrait générique qui expose d’un coup les cinq endpoints REST d’une table — liste, lecture, création, mise à jour, suppression — à partir du DTO et de l’entité. Un contrôleur concret se réduit alors à une déclaration au corps vide. Chaque endpoint reste surchargeable, donc on ne réécrit que ce qui demande de la logique métier. Né d’un test pour mes projets suivants, pour arrêter de recopier le même contrôleur à chaque table.
+              </p>
+              <figure class="project-code">
+                <pre><code><i>@Override</i>
+<i>public</i> ArticleDto create(<i>@RequestBody</i> ArticleDto dto) {
+  dto.setSlug(slugs.from(dto.getTitre()));
+  <i>return</i> <i>super</i>.create(dto);
+}</code></pre>
+                <figcaption>La surcharge&nbsp;: un seul endpoint réécrit, les quatre autres inchangés</figcaption>
+              </figure>
+              <dl class="project-specs">
+                <div>
+                  <dt>Langage</dt>
+                  <dd>Java / Spring Boot</dd>
+                </div>
+                <div>
+                  <dt>Endpoints</dt>
+                  <dd>5, hérités</dd>
+                </div>
+                <div>
+                  <dt>Extension</dt>
+                  <dd>Surcharge par endpoint</dd>
+                </div>
+              </dl>
+              <p class="project-repo">Prototype interne — pas encore de dépôt publié.</p>
             </article>
           </div>
         </div>
@@ -175,8 +268,14 @@
             Je code des jeux et des applications, avec une préférence pour les interfaces rapides, propres et utiles — et pour les projets où il faut comprendre la mécanique en profondeur plutôt qu’empiler des dépendances. Cette page sert de point d’entrée pour centraliser mes projets et montrer leur progression.
           </p>
           <div class="profile-links">
-            <a href="mailto:contact@tibou.apps">contact@tibou.apps</a>
-            <a href="#projets">Portfolio</a>
+            <a class="icon-link" id="mail-link" href="#profil" data-user="thibaut.harle" data-domain="hotmail.fr" aria-label="M’écrire par e-mail" title="M’écrire par e-mail">
+              <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                <rect x="2.5" y="5" width="19" height="14" rx="2.5"></rect>
+                <path d="M3.2 7.2l8 5.5a1.5 1.5 0 0 0 1.6 0l8-5.5"></path>
+              </svg>
+            </a>
+            <a href="https://github.com/kaiminus123" target="_blank" rel="noopener">GitHub</a>
+            <a href="https://www.linkedin.com/in/thibaut-harl%C3%A9-71b234144" target="_blank" rel="noopener">LinkedIn</a>
           </div>
         </div>
       </section>
