@@ -2,7 +2,7 @@
 
 Portfolio personnel — vitrine de mes projets.
 
-**En ligne : <https://kaiminus123.github.io/tibou.apps/>**
+**En ligne : <https://kaiminus123.github.io/tibou.app/>**
 
 > `Tibou.app` est le nom affiché sur le site. Le dépôt et le dossier gardent le nom historique `tibou.apps`, qu'on retrouve dans l'adresse de publication.
 
