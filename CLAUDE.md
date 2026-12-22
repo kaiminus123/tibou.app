@@ -141,9 +141,9 @@ Quatre projets réels sont présentés (les 4 apps placeholder d'origine ont ét
 | **DigiJava** | Digimon World remasterisé, réécrit intégralement en Java à partir des assets originaux | `kaiminus123/Digimon-World---Java-Edition` — privé, ouverture prévue |
 | **Legend of Isulte** | RPG en Java pur (Swing seul), multithreading, dialogues en base de données ; réécriture prévue sur un Java récent | `kaiminus123/Isulte` — privé |
 | **EasyCRUD** | Bibliothèque Spring Boot : `AbstractController<D, E>` fournit les cinq endpoints REST à partir du DTO et de l'entité, chacun surchargeable | aucun dépôt publié |
-| **Graines de Génie** | Correctif de compatibilité (`ddraw.dll` maison en C++) qui rend *Graines de Génie CE2* (TLC-Edusoft, 2000) jouable sous Windows 11, sans le CD | `kaiminus123/graines-de-genie-2000-fixes` — privé. L'image du CD n'est pas publiée : demande d'autorisation envoyée à l'ayant droit le 22/12/2026. **Ne rien mettre en ligne du jeu sans accord écrit** |
+| **Graines de Génie** | Correctif de compatibilité (`ddraw.dll` maison en C++) qui rend *Graines de Génie CE2* (TLC-Edusoft, 2000) jouable sous Windows 11, sans le CD | `kaiminus123/graines-de-genie-2000-fixes` — **public**, lien « Voir le dépôt » sur la fiche. L'image du CD n'est pas publiée : demande d'autorisation envoyée à l'ayant droit le 22/12/2026. **Ne rien mettre en ligne du jeu sans accord écrit** |
 
-Aucun lien de dépôt n'est publié pour l'instant (voir « Anatomie d'une fiche projet » pour les passer en lien le moment venu).
+Seul Graines de Génie a un lien de dépôt public ; les autres fiches restent en « Dépôt privé » (voir « Anatomie d'une fiche projet » pour les passer en lien le moment venu).
 
 Le contenu de la fiche EasyCRUD reprend l'API réelle visible sur les captures : `AbstractController<D, E> implements IController<D, E>`, un `ICrudService` injecté, et les signatures `getAll`, `get`, `create`, `update`, `delete`. **Si l'API bouge, corriger l'extrait de code de la fiche en même temps** — c'est le seul endroit du site qui affirme quelque chose de vérifiable sur le code.
 
@@ -172,7 +172,7 @@ Mécanique, dans `script.js` :
 - `click` est le filet de sécurité : le gestionnaire s'exécute avant l'action par défaut du navigateur, donc le `href` est déjà bon au moment de la navigation. Il doit rester **enregistré en premier** sur l'élément.
 - La fonction est idempotente (elle sort si `data-user` a disparu) : les quatre évènements peuvent se déclencher à la suite sans dommage.
 
-Ne pas remettre l'adresse en dur « pour simplifier » : ça annule tout le dispositif. Pour la changer, modifier `data-user` et `data-domain` dans `index.html`. Le profil GitHub est public mais n'expose aucun dépôt public pour l'instant, les deux projets étant volontairement privés.
+Ne pas remettre l'adresse en dur « pour simplifier » : ça annule tout le dispositif. Pour la changer, modifier `data-user` et `data-domain` dans `index.html`. Le profil GitHub est public ; parmi les projets présentés, seul `graines-de-genie-2000-fixes` est un dépôt public.
 
 Le dépôt est public et tout est poussé. Reste à activer GitHub Pages — voir [DEPLOY.md](DEPLOY.md).
 

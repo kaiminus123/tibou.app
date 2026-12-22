@@ -21,7 +21,7 @@ npx --yes serve --listen 4173 .
 | **EasyCRUD** | Bibliothèque Spring Boot : endpoints CRUD génériques, surchargeables |
 | **Graines de Génie** | Correctif qui rend un jeu éducatif de 2000 de nouveau jouable sous Windows 11 |
 
-Les dépôts de ces projets sont privés pour l'instant.
+Le dépôt de Graines de Génie est public : <https://github.com/kaiminus123/graines-de-genie-2000-fixes>. Les autres sont privés pour l'instant.
 
 ## Mise en ligne
 
