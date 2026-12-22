@@ -113,15 +113,21 @@
               <div class="project-gallery" role="group" aria-label="Captures de DigiJava, faites défiler horizontalement" tabindex="0">
                 <figure>
                   <a href="assets/digijava_main.png" target="_blank" rel="noopener">
-                    <img src="assets/digijava_main.webp" width="773" height="640" loading="lazy" alt="Le moteur de DigiJava affichant une zone de village en vue isométrique : cabanes, champ cultivé et étendue d’eau. Un rectangle rouge tient lieu de personnage joueur.">
+                    <img src="assets/digijava_main.webp" width="769" height="640" loading="lazy" alt="Le moteur de DigiJava affichant une zone de village en vue isométrique : cabanes, champ cultivé et étendue d’eau. Un rectangle rouge, qui tient lieu de personnage joueur, est en partie caché derrière une maison.">
                   </a>
-                  <figcaption>Le moteur de jeu — le personnage est encore un placeholder</figcaption>
+                  <figcaption>En jeu — joueur (placeholder) derrière la maison</figcaption>
                 </figure>
                 <figure>
                   <a href="assets/digijava_editor.png" target="_blank" rel="noopener">
                     <img src="assets/digijava_editor.webp" width="1200" height="583" loading="lazy" alt="L’éditeur de cartes de DigiJava : une barre d’outils (Background, Fragment, Place, Delete, Outlines, Save), la carte city_start.json chargée avec ses 11 fragments, et la planche des fragments découpés en bas.">
                   </a>
-                  <figcaption>L’éditeur de cartes — découpe des fragments et placement</figcaption>
+                  <figcaption>L’éditeur de cartes — découpe des fragments dans la planche</figcaption>
+                </figure>
+                <figure>
+                  <a href="assets/digijava_placement.png" target="_blank" rel="noopener">
+                    <img src="assets/digijava_placement.webp" width="1200" height="583" loading="lazy" alt="L’éditeur de cartes de DigiJava en mode placement : les 11 fragments numérotés sont posés sur le décor, encadrés en cyan pour le premier plan et en orange pour l’arrière-plan.">
+                  </a>
+                  <figcaption>Le mode placement — cyan devant le personnage, orange derrière</figcaption>
                 </figure>
               </div>
               <div class="app-card-header">
@@ -130,12 +136,12 @@
               </div>
               <h3>DigiJava</h3>
               <p>
-                Digimon World, remasterisé. Les assets du jeu original sont repris, mais tout le reste est réécrit de zéro en Java&nbsp;: un moteur moderne et maintenable, de meilleurs graphismes, une vraie fluidité, du contenu supplémentaire et des correctifs sur ce que l’original avait laissé de côté.
+                Digimon World, remasterisé. Les assets du jeu original sont repris, mais tout le reste est réécrit de zéro en Java&nbsp;25 avec LibGDX&nbsp;: d’abord le reproduire fidèlement, puis l’améliorer. Chaque décor est une grande image déjà rendue, qui ne dit pas où replacer ses éléments de premier plan. J’ai donc écrit un éditeur pour les découper et les poser, et le personnage passe maintenant derrière les bâtiments. L’horloge du jeu tourne aussi, à une minute par seconde réelle. Prochaines étapes&nbsp;: un vrai personnage animé, puis les décors de jour, de soir et de nuit. Fan-game non commercial&nbsp;: sprites ©&nbsp;Bandai, extraits par Romsstar.
               </p>
               <dl class="project-specs">
                 <div>
                   <dt>Langage</dt>
-                  <dd>Java</dd>
+                  <dd>Java 25 / LibGDX</dd>
                 </div>
                 <div>
                   <dt>Base</dt>
