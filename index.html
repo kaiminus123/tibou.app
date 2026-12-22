@@ -11,7 +11,7 @@
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Tibou.app">
     <meta property="og:title" content="Tibou.app">
-    <meta property="og:description" content="Vitrine des projets de Tibou : DigiJava, Legend of Isulte et EasyCRUD.">
+    <meta property="og:description" content="Vitrine des projets de Tibou : DigiJava, Legend of Isulte, EasyCRUD et Graines de Génie.">
     <meta property="og:url" content="https://kaiminus123.github.io/tibou.apps/">
     <meta property="og:image" content="https://kaiminus123.github.io/tibou.apps/assets/digijava_main.png">
     <meta property="og:image:alt" content="Le moteur de DigiJava affichant une zone de village en vue isométrique.">
@@ -97,6 +97,13 @@
               <span>
                 <strong>EasyCRUD</strong>
                 <small>Web / Bibliothèque</small>
+              </span>
+            </button>
+            <button class="app-tab" type="button" role="tab" id="tab-grainesdegenie" aria-controls="grainesdegenie" aria-selected="false" tabindex="-1">
+              <span class="tab-icon">04</span>
+              <span>
+                <strong>Graines de Génie</strong>
+                <small>Jeu / Préservation</small>
               </span>
             </button>
           </div>
@@ -228,6 +235,46 @@
                 </div>
               </dl>
               <p class="project-repo">Prototype interne — pas encore de dépôt publié.</p>
+            </article>
+
+            <article class="app-card" id="grainesdegenie" role="tabpanel" aria-labelledby="tab-grainesdegenie" tabindex="0" hidden>
+              <div class="project-gallery" role="group" aria-label="Captures de Graines de Génie, faites défiler horizontalement" tabindex="0">
+                <figure>
+                  <a href="assets/gdg_jardin.png" target="_blank" rel="noopener">
+                    <img src="assets/gdg_jardin.webp" width="800" height="600" loading="lazy" alt="Graines de Génie CE2 sous Windows 11 : le jardin vu de dessus avec une maison au toit de tuiles, une fenêtre d’aide « Que faire dans la Bulle » au premier plan, et la barre d’outils du jeu en bas.">
+                  </a>
+                  <figcaption>Le jardin et sa barre d’outils — plus aucun élément superposé</figcaption>
+                </figure>
+                <figure>
+                  <a href="assets/gdg_joueur.png" target="_blank" rel="noopener">
+                    <img src="assets/gdg_joueur.webp" width="800" height="600" loading="lazy" alt="L’écran de choix du joueur de Graines de Génie : le visage du héros blond en médaillon, la liste des joueurs et le champ du prénom.">
+                  </a>
+                  <figcaption>L’écran du joueur — le héros ne disparaît plus</figcaption>
+                </figure>
+              </div>
+              <div class="app-card-header">
+                <span class="app-kicker">Jeu · Préservation</span>
+                <span class="app-state">Jouable sous Windows 11</span>
+              </div>
+              <h3>Graines de Génie</h3>
+              <p>
+                Graines de Génie CE2, un logiciel éducatif de 2000 sur lequel j’ai appris sous Windows&nbsp;98, ne fonctionnait plus du tout sur un PC actuel&nbsp;: vidéo figée, écran qui scintille, éléments qui s’empilent, souris perdue, CD exigé. Plutôt que de le décompiler, j’ai écrit une DLL DirectDraw de remplacement en C++ qui s’intercale entre le jeu et Windows et corrige chaque défaut à sa source, sans modifier son programme. Il se lance maintenant en fenêtre, fluide, et sans le CD. Le jeu n’est plus vendu nulle part&nbsp;: j’aimerais mettre l’image du CD en ligne, et j’attends pour cela l’autorisation de l’ayant droit.
+              </p>
+              <dl class="project-specs">
+                <div>
+                  <dt>Langage</dt>
+                  <dd>C++ / Win32</dd>
+                </div>
+                <div>
+                  <dt>Approche</dt>
+                  <dd>DLL de remplacement</dd>
+                </div>
+                <div>
+                  <dt>Programme d’origine</dt>
+                  <dd>Intact</dd>
+                </div>
+              </dl>
+              <p class="project-repo">Dépôt privé — image du CD en attente de l’autorisation de l’ayant droit.</p>
             </article>
           </div>
         </div>
