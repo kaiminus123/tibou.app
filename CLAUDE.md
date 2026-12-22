@@ -139,7 +139,7 @@ Quatre projets réels sont présentés (les 4 apps placeholder d'origine ont ét
 | Projet | Nature | Dépôt |
 | --- | --- | --- |
 | **DigiJava** | Digimon World remasterisé, réécrit intégralement en Java à partir des assets originaux | `kaiminus123/Digimon-World---Java-Edition` — privé, ouverture prévue |
-| **Legend of Isulte** | RPG en Java pur (Swing seul), multithreading, dialogues en base de données ; réécriture prévue sur un Java récent | `kaiminus123/Isulte` — privé |
+| **Legend of Isulte** | RPG 2D réécrit en Java 25 (août 2026) : moteur fait main au-dessus de Swing, boucle unique à pas fixe, cartes Tiled, dialogues en JSON. Quelques bibliothèques (Jackson, SQLite, JLayer) : **ne plus écrire « aucune dépendance »**. Pas encore visibles en jeu : PNJ (aucun sur la carte actuelle) et sauvegardes (« Charger partie » désactivé) | `kaiminus123/Isulte` — privé |
 | **EasyCRUD** | Bibliothèque Spring Boot : `AbstractController<D, E>` fournit les cinq endpoints REST à partir du DTO et de l'entité, chacun surchargeable | aucun dépôt publié |
 | **Graines de Génie** | Correctif de compatibilité (`ddraw.dll` maison en C++) qui rend *Graines de Génie CE2* (TLC-Edusoft, 2000) jouable sous Windows 11, sans le CD | `kaiminus123/graines-de-genie-2000-fixes` — **public**, lien « Voir le dépôt » sur la fiche. L'image du CD n'est pas publiée : demande d'autorisation envoyée à l'ayant droit le 22/12/2026. **Ne rien mettre en ligne du jeu sans accord écrit** |
 
@@ -150,7 +150,7 @@ Le contenu de la fiche EasyCRUD reprend l'API réelle visible sur les captures :
 Côté visuels, les deux projets ont de vraies captures :
 
 - **DigiJava** : `digijava_main.png` (moteur de jeu) et `digijava_editor.png` (éditeur de cartes). D'autres suivront, dont la modélisation des Digimon.
-- **Legend of Isulte** : `isulte_menu.png` (écran-titre) et `isulte_main.png` (village en jeu).
+- **Legend of Isulte** : `isulte_menu.png` (écran-titre), `isulte_main.png` (village de Firma, potager et ferme) et `isulte_entree.png` (entrée sud du village), rendus 1280 × 720 du moteur réécrit.
 - **Graines de Génie** : `gdg_jardin.png` (le jardin) et `gdg_joueur.png` (écran du joueur), captures 800 × 600 du jeu corrigé.
 
 Les placeholders SVG ne sont plus référencés ; ils restent versionnés comme gabarits pour un futur projet sans capture.
@@ -180,4 +180,4 @@ Le dépôt est public et tout est poussé. Reste à activer GitHub Pages — voi
 
 Trois balises de `index.html` contiennent cette adresse en dur — `rel="canonical"`, `og:url`, `og:image`. À corriger uniquement si l'adresse change (renommage du dépôt), sinon l'aperçu des liens partagés casse.
 
-Les images sont optimisées : **2 406 Ko de PNG → 317 Ko de WebP affichés** (–87 %). Les PNG restent dans le dépôt comme cibles des liens plein écran.
+Les images sont optimisées : **4 481 Ko de PNG → 648 Ko de WebP affichés** (–86 %). Les PNG restent dans le dépôt comme cibles des liens plein écran.

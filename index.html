@@ -153,37 +153,43 @@
               <div class="project-gallery" role="group" aria-label="Captures de Legend of Isulte, faites défiler horizontalement" tabindex="0">
                 <figure>
                   <a href="assets/isulte_menu.png" target="_blank" rel="noopener">
-                    <img src="assets/isulte_menu.webp" width="639" height="640" loading="lazy" alt="L’écran-titre de Legend of Isulte : un paysage peint de montagnes et de prairie, le titre calligraphié, et le menu Nouvelle partie / Charger partie / Options / Crédits.">
+                    <img src="assets/isulte_menu.webp" width="1138" height="640" loading="lazy" alt="L’écran-titre de Legend of Isulte au format 16:9 : un paysage peint de montagnes et de prairie, le titre calligraphié, et le menu Nouvelle partie / Charger partie / Options / Crédits.">
                   </a>
-                  <figcaption>L’écran-titre — mention « alpha version » en bas</figcaption>
+                  <figcaption>L’écran-titre — désormais en 16:9, fenêtre redimensionnable</figcaption>
                 </figure>
                 <figure>
                   <a href="assets/isulte_main.png" target="_blank" rel="noopener">
-                    <img src="assets/isulte_main.webp" width="633" height="640" loading="lazy" alt="Legend of Isulte en jeu : un village vu de dessus, maisons en pierre, cordes à linge, meules de foin et puits. Le personnage joueur est au centre, un villageois un peu plus haut.">
+                    <img src="assets/isulte_main.webp" width="1138" height="640" loading="lazy" alt="Legend of Isulte en jeu : le village de Firma vu de dessus, un potager clôturé avec ses rangs de légumes et deux épouvantails, une grande ferme en bois, des étals et une tente. Le personnage joueur longe la clôture.">
                   </a>
-                  <figcaption>Une zone de village — joueur et PNJ à l’écran</figcaption>
+                  <figcaption>Le village de Firma — carte redessinée dans Tiled</figcaption>
+                </figure>
+                <figure>
+                  <a href="assets/isulte_entree.png" target="_blank" rel="noopener">
+                    <img src="assets/isulte_entree.webp" width="1138" height="640" loading="lazy" alt="L’entrée sud du village de Firma : une allée pavée bordée de deux lampadaires et de palissades, qui mène à la ferme et aux maisons au toit de chaume. Le personnage joueur est au centre.">
+                  </a>
+                  <figcaption>L’entrée du village — la caméra s’arrête au bord de la carte</figcaption>
                 </figure>
               </div>
               <div class="app-card-header">
                 <span class="app-kicker">Jeu · RPG</span>
-                <span class="app-state">Réécriture prévue</span>
+                <span class="app-state">En développement</span>
               </div>
               <h3>Legend of Isulte</h3>
               <p>
-                Un RPG complet écrit en Java, sans aucune bibliothèque externe hormis Swing pour l’affichage. Mon premier projet vraiment poussé&nbsp;: multithreading, dialogues stockés en base de données, gestion des sprites et travail sur l’impression de mouvement. La prochaine étape est une réécriture sur un Java récent, en repensant notamment la couche multithread.
+                Un RPG 2D en tuiles, et mon premier projet vraiment poussé, commencé en 2017. Je l’ai repris en 2026 pour le réécrire en Java&nbsp;25, toujours sans moteur de jeu tiers&nbsp;: boucle de jeu, rendu, caméra et collisions sont faits main au-dessus de Swing. Les threads qui se disputaient le même état ont laissé place à une seule boucle à pas fixe, avec un rendu interpolé pour un déplacement fluide. Les cartes se dessinent maintenant dans Tiled et le jeu les lit directement, avec leurs tuiles animées et un premier plan derrière lequel le personnage peut passer. Les personnages du village et les sauvegardes restent à rebrancher.
               </p>
               <dl class="project-specs">
                 <div>
                   <dt>Langage</dt>
-                  <dd>Java / Swing</dd>
+                  <dd>Java 25 / Swing</dd>
                 </div>
                 <div>
-                  <dt>Dépendances</dt>
-                  <dd>Aucune</dd>
+                  <dt>Moteur</dt>
+                  <dd>Fait main</dd>
                 </div>
                 <div>
-                  <dt>Plateformes</dt>
-                  <dd>Tout système Java</dd>
+                  <dt>Cartes</dt>
+                  <dd>Tiled</dd>
                 </div>
               </dl>
               <p class="project-repo">Dépôt privé — passage en open source prévu.</p>

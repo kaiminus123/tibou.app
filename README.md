@@ -17,7 +17,7 @@ npx --yes serve --listen 4173 .
 | Projet | Nature |
 | --- | --- |
 | **DigiJava** | Digimon World remasterisé, réécrit intégralement en Java |
-| **Legend of Isulte** | RPG en Java pur, sans bibliothèque externe hormis Swing |
+| **Legend of Isulte** | RPG 2D en Java 25, moteur fait main au-dessus de Swing, cartes Tiled |
 | **EasyCRUD** | Bibliothèque Spring Boot : endpoints CRUD génériques, surchargeables |
 | **Graines de Génie** | Correctif qui rend un jeu éducatif de 2000 de nouveau jouable sous Windows 11 |
 
