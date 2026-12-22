@@ -2,7 +2,7 @@
 
 Site vitrine personnel présentant les projets de Tibou (jeux Java, applications). Site **statique**, en français, thème sombre Monokai.
 
-⚠️ **Deux noms à ne pas confondre.** La marque affichée dans la page est **`Tibou.app`** (titre, logo, `<h1>`, Open Graph). Le **dépôt et le dossier** s'appellent `tibou.apps`, et c'est aussi ce qui figure dans l'adresse de publication. Les chemins (`serve … tibou.apps`, `kaiminus123.github.io/tibou.apps/`) gardent donc le `s`. Ce n'est pas une incohérence à corriger : `Tibou.app` est un nom de marque, pas un domaine — le site n'en utilise aucun.
+⚠️ **Deux noms à ne pas confondre.** La marque affichée dans la page est **`Tibou.app`** (titre, logo, `<h1>`, Open Graph). Le **dépôt et le dossier** s'appellent `tibou.app` (anciennement `tibou.apps`), et c'est ce qui figure dans l'adresse de publication `kaiminus123.github.io/tibou.app/`. L'ancienne adresse `…/tibou.apps/` renvoie une 404 : ne plus l'utiliser. `Tibou.app` reste un nom de marque, pas un domaine — le site n'en utilise aucun.
 
 Le vocabulaire visible parle de **projets**, pas d'« apps » ni d'« applications web » : le portfolio héberge aussi bien des jeux desktop que du web. Les noms de classes et de fichiers, eux, ont gardé le préfixe historique `app-` (`.app-card`, `.app-tab`, `.apps-section`) — c'est purement interne, ne pas s'en servir comme guide pour le contenu rédactionnel.
 
@@ -22,7 +22,7 @@ Trois fichiers, aucune dépendance, aucun build, aucun framework :
 Ouvrir `index.html` dans un navigateur suffit pour un aperçu visuel, **mais `script.js` ne s'exécute pas** en `file://` selon le contexte. Pour tester le comportement, servir le dossier :
 
 ```bash
-npx --yes serve --listen 4173 tibou.apps
+npx --yes serve --listen 4173 tibou.app
 ```
 
 Contrainte à préserver : pas d'étape de build. Toute évolution doit rester servable telle quelle par GitHub Pages ou n'importe quel hébergeur statique.
@@ -176,7 +176,7 @@ Ne pas remettre l'adresse en dur « pour simplifier » : ça annule tout le disp
 
 Le dépôt est public et tout est poussé. Reste à activer GitHub Pages — voir [DEPLOY.md](DEPLOY.md).
 
-**Adresse de publication : `https://kaiminus123.github.io/tibou.apps/`.** Pas de domaine personnalisé, c'est un choix assumé : **ne jamais créer de fichier `CNAME`** à la racine, sa seule présence ferait rediriger cette adresse vers un domaine inexistant.
+**Adresse de publication : `https://kaiminus123.github.io/tibou.app/`.** Pas de domaine personnalisé, c'est un choix assumé : **ne jamais créer de fichier `CNAME`** à la racine, sa seule présence ferait rediriger cette adresse vers un domaine inexistant.
 
 Trois balises de `index.html` contiennent cette adresse en dur — `rel="canonical"`, `og:url`, `og:image`. À corriger uniquement si l'adresse change (renommage du dépôt), sinon l'aperçu des liens partagés casse.
 

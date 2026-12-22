@@ -4,7 +4,7 @@ Portfolio personnel — vitrine de mes projets.
 
 **En ligne : <https://kaiminus123.github.io/tibou.app/>**
 
-> `Tibou.app` est le nom affiché sur le site. Le dépôt et le dossier gardent le nom historique `tibou.apps`, qu'on retrouve dans l'adresse de publication.
+> `Tibou.app` est le nom affiché sur le site, et aussi celui du dépôt, qu'on retrouve dans l'adresse de publication.
 
 Site statique : trois fichiers, aucune dépendance, aucune étape de build. Ouvrir `index.html` suffit pour un aperçu, servir le dossier pour tester le JavaScript.
 

@@ -2,7 +2,7 @@
 
 Site statique servi par GitHub Pages depuis la racine du dépôt. Aucune étape de build : **publier = pousser sur `master`**.
 
-**Adresse : `https://kaiminus123.github.io/tibou.apps/`**
+**Adresse : `https://kaiminus123.github.io/tibou.app/`**
 
 Pas de domaine personnalisé — choix assumé. Il ne doit donc y avoir **aucun fichier `CNAME`** à la racine : sa seule présence ferait rediriger l'adresse ci-dessus vers un domaine inexistant, et le site paraîtrait cassé.
 
@@ -16,7 +16,7 @@ Pas de domaine personnalisé — choix assumé. Il ne doit donc y avoir **aucun 
 
 Compter une à deux minutes pour la première publication. L'onglet `Actions` du dépôt montre l'avancement.
 
-Aucun chemin absolu n'est utilisé dans le HTML, le CSS ou le JS : le site fonctionne correctement servi depuis le sous-dossier `/tibou.apps/`.
+Aucun chemin absolu n'est utilisé dans le HTML, le CSS ou le JS : le site fonctionne correctement servi depuis le sous-dossier `/tibou.app/`.
 
 ## Publier une modification
 
@@ -41,9 +41,9 @@ GitHub republie automatiquement. Rien d'autre à faire.
 Trois balises de `index.html` contiennent l'adresse de publication :
 
 ```html
-<link rel="canonical" href="https://kaiminus123.github.io/tibou.apps/">
-<meta property="og:url" content="https://kaiminus123.github.io/tibou.apps/">
-<meta property="og:image" content="https://kaiminus123.github.io/tibou.apps/assets/digijava_main.png">
+<link rel="canonical" href="https://kaiminus123.github.io/tibou.app/">
+<meta property="og:url" content="https://kaiminus123.github.io/tibou.app/">
+<meta property="og:image" content="https://kaiminus123.github.io/tibou.app/assets/digijava_main.png">
 ```
 
 À corriger **uniquement** si l'adresse change un jour (renommage du dépôt, ajout d'un domaine). Sinon l'aperçu des liens partagés casse et la page canonique déclarée devient fausse.
