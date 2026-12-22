@@ -187,7 +187,7 @@ Côté visuels, les deux projets ont de vraies captures :
 - **DigiJava** : `digijava_main.png` (moteur de jeu, personnage derrière la maison ; sert aussi d'`og:image`), `digijava_editor.png` (éditeur, découpe) et `digijava_placement.png` (éditeur, placement). D'autres suivront, dont la modélisation des Digimon.
 - **Legend of Isulte** : `isulte_menu.png` (écran-titre), `isulte_main.png` (village de Firma, potager et ferme) et `isulte_entree.png` (entrée sud du village), rendus 1280 × 720 du moteur réécrit.
 - **Graines de Génie** : `gdg_jardin.png` (le jardin) et `gdg_joueur.png` (écran du joueur), captures 800 × 600 du jeu corrigé.
-- **autonewspaper** : `autonewspaper_une.png` et `autonewspaper_rubrique.png`, rendues par le vrai moteur avec une **édition de démonstration** (articles inventés sur nos projets, sources « Exemple … »). **Ne jamais publier la capture d'une vraie édition** : titres, chapôs et photos appartiennent aux médias.
+- **autonewspaper** : `autonewspaper_une.png` et `autonewspaper_rubrique.png`, tirées de la vraie édition du 22/12/2026. Titres, médias et heures sont réels ; **les photos sont floutées et les chapôs retirés**, car ils appartiennent aux médias. Garder ces deux précautions pour toute nouvelle capture.
 
 Les placeholders SVG ne sont plus référencés ; ils restent versionnés comme gabarits pour un futur projet sans capture.
 
@@ -216,4 +216,4 @@ Le dépôt est public et tout est poussé. Reste à activer GitHub Pages — voi
 
 Trois balises de `index.html` contiennent cette adresse en dur — `rel="canonical"`, `og:url`, `og:image`. À corriger uniquement si l'adresse change (renommage du dépôt), sinon l'aperçu des liens partagés casse.
 
-Les images sont optimisées : **6 117 Ko de PNG → 832 Ko de WebP affichés** (–86 %). Les PNG restent dans le dépôt comme cibles des liens plein écran.
+Les images sont optimisées : **5 796 Ko de PNG → 779 Ko de WebP affichés** (–87 %). Les PNG restent dans le dépôt comme cibles des liens plein écran.
