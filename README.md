@@ -22,8 +22,9 @@ Le thème suit la saison (printemps, été, automne, hiver) selon la date du vis
 | **Legend of Isulte** | RPG 2D en Java 25, moteur fait main au-dessus de Swing, cartes Tiled |
 | **EasyCRUD** | Bibliothèque Spring Boot : endpoints CRUD génériques, surchargeables |
 | **Graines de Génie** | Correctif qui rend un jeu éducatif de 2000 de nouveau jouable sous Windows 11 |
+| **autonewspaper** | Journal quotidien personnel généré à partir de flux RSS, sans IA |
 
-Le dépôt de Graines de Génie est public : <https://github.com/kaiminus123/graines-de-genie-2000-fixes>. Les autres sont privés pour l'instant.
+Deux dépôts sont publics : [Graines de Génie](https://github.com/kaiminus123/graines-de-genie-2000-fixes) et [autonewspaper](https://github.com/kaiminus123/autonewspaper). Les autres sont privés pour l'instant.
 
 ## Mise en ligne
 

@@ -168,7 +168,7 @@ Pour les **visuels provisoires** (SVG dessinés à la main) : format 1280 × 540
 
 ## État actuel
 
-Quatre projets réels sont présentés (les 4 apps placeholder d'origine ont été supprimées) :
+Cinq projets réels sont présentés (les 4 apps placeholder d'origine ont été supprimées) :
 
 | Projet | Nature | Dépôt |
 | --- | --- | --- |
@@ -176,8 +176,9 @@ Quatre projets réels sont présentés (les 4 apps placeholder d'origine ont ét
 | **Legend of Isulte** | RPG 2D réécrit en Java 25 (août 2026) : moteur fait main au-dessus de Swing, boucle unique à pas fixe, cartes Tiled, dialogues en JSON. Quelques bibliothèques (Jackson, SQLite, JLayer) : **ne plus écrire « aucune dépendance »**. Pas encore visibles en jeu : PNJ (aucun sur la carte actuelle) et sauvegardes (« Charger partie » désactivé) | `kaiminus123/Isulte` — privé |
 | **EasyCRUD** | Bibliothèque Spring Boot : `AbstractController<D, E>` fournit les cinq endpoints REST à partir du DTO et de l'entité, chacun surchargeable | aucun dépôt publié |
 | **Graines de Génie** | Correctif de compatibilité (`ddraw.dll` maison en C++) qui rend *Graines de Génie CE2* (TLC-Edusoft, 2000) jouable sous Windows 11, sans le CD | `kaiminus123/graines-de-genie-2000-fixes` — **public**, lien « Voir le dépôt » sur la fiche. L'image du CD n'est pas publiée : demande d'autorisation envoyée à l'ayant droit le 22/12/2026. **Ne rien mettre en ligne du jeu sans accord écrit** |
+| **autonewspaper** | Journal quotidien généré en Python à partir des flux RSS de la presse française, sans IA (réécrit le 22/12/2026, la première version utilisait l'API d'OpenAI) | `kaiminus123/autonewspaper` — **public**, lien « Voir le dépôt » sur la fiche |
 
-Seul Graines de Génie a un lien de dépôt public ; les autres fiches restent en « Dépôt privé » (voir « Anatomie d'une fiche projet » pour les passer en lien le moment venu).
+Graines de Génie et autonewspaper ont un lien de dépôt public ; les autres fiches restent en « Dépôt privé » (voir « Anatomie d'une fiche projet » pour les passer en lien le moment venu).
 
 Le contenu de la fiche EasyCRUD reprend l'API réelle visible sur les captures : `AbstractController<D, E> implements IController<D, E>`, un `ICrudService` injecté, et les signatures `getAll`, `get`, `create`, `update`, `delete`. **Si l'API bouge, corriger l'extrait de code de la fiche en même temps** — c'est le seul endroit du site qui affirme quelque chose de vérifiable sur le code.
 
@@ -186,6 +187,7 @@ Côté visuels, les deux projets ont de vraies captures :
 - **DigiJava** : `digijava_main.png` (moteur de jeu, personnage derrière la maison ; sert aussi d'`og:image`), `digijava_editor.png` (éditeur, découpe) et `digijava_placement.png` (éditeur, placement). D'autres suivront, dont la modélisation des Digimon.
 - **Legend of Isulte** : `isulte_menu.png` (écran-titre), `isulte_main.png` (village de Firma, potager et ferme) et `isulte_entree.png` (entrée sud du village), rendus 1280 × 720 du moteur réécrit.
 - **Graines de Génie** : `gdg_jardin.png` (le jardin) et `gdg_joueur.png` (écran du joueur), captures 800 × 600 du jeu corrigé.
+- **autonewspaper** : `autonewspaper_une.png` et `autonewspaper_rubrique.png`, rendues par le vrai moteur avec une **édition de démonstration** (articles inventés sur nos projets, sources « Exemple … »). **Ne jamais publier la capture d'une vraie édition** : titres, chapôs et photos appartiennent aux médias.
 
 Les placeholders SVG ne sont plus référencés ; ils restent versionnés comme gabarits pour un futur projet sans capture.
 
@@ -206,7 +208,7 @@ Mécanique, dans `script.js` :
 - `click` est le filet de sécurité : le gestionnaire s'exécute avant l'action par défaut du navigateur, donc le `href` est déjà bon au moment de la navigation. Il doit rester **enregistré en premier** sur l'élément.
 - La fonction est idempotente (elle sort si `data-user` a disparu) : les quatre évènements peuvent se déclencher à la suite sans dommage.
 
-Ne pas remettre l'adresse en dur « pour simplifier » : ça annule tout le dispositif. Pour la changer, modifier `data-user` et `data-domain` dans `index.html`. Le profil GitHub est public ; parmi les projets présentés, seul `graines-de-genie-2000-fixes` est un dépôt public.
+Ne pas remettre l'adresse en dur « pour simplifier » : ça annule tout le dispositif. Pour la changer, modifier `data-user` et `data-domain` dans `index.html`. Le profil GitHub est public ; parmi les projets présentés, seuls `graines-de-genie-2000-fixes` et `autonewspaper` sont des dépôts publics.
 
 Le dépôt est public et tout est poussé. Reste à activer GitHub Pages — voir [DEPLOY.md](DEPLOY.md).
 
@@ -214,4 +216,4 @@ Le dépôt est public et tout est poussé. Reste à activer GitHub Pages — voi
 
 Trois balises de `index.html` contiennent cette adresse en dur — `rel="canonical"`, `og:url`, `og:image`. À corriger uniquement si l'adresse change (renommage du dépôt), sinon l'aperçu des liens partagés casse.
 
-Les images sont optimisées : **5 296 Ko de PNG → 727 Ko de WebP affichés** (–86 %). Les PNG restent dans le dépôt comme cibles des liens plein écran.
+Les images sont optimisées : **6 117 Ko de PNG → 832 Ko de WebP affichés** (–86 %). Les PNG restent dans le dépôt comme cibles des liens plein écran.
