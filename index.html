@@ -11,7 +11,7 @@
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Tibou.app">
     <meta property="og:title" content="Tibou.app">
-    <meta property="og:description" content="Vitrine des projets de Tibou : DigiJava, Legend of Isulte, EasyCRUD, Graines de Génie et autonewspaper.">
+    <meta property="og:description" content="Vitrine des projets de Tibou : Autonewspaper, DigiJava, Legend of Isulte, EasyCRUD et Graines de Génie.">
     <meta property="og:url" content="https://kaiminus123.github.io/tibou.app/">
     <meta property="og:image" content="https://kaiminus123.github.io/tibou.app/assets/digijava_main.png">
     <meta property="og:image:alt" content="Le moteur de DigiJava affichant une zone de village en vue isométrique.">
@@ -98,45 +98,85 @@
 
         <div class="app-layout">
           <div class="app-menu" role="tablist" aria-orientation="vertical" aria-label="Liste des projets">
-            <button class="app-tab is-active" type="button" role="tab" id="tab-digijava" aria-controls="digijava" aria-selected="true">
+            <button class="app-tab is-active" type="button" role="tab" id="tab-autonewspaper" aria-controls="autonewspaper" aria-selected="true">
               <span class="tab-icon">01</span>
+              <span>
+                <strong>Autonewspaper</strong>
+                <small>Outil / Presse</small>
+              </span>
+            </button>
+            <button class="app-tab" type="button" role="tab" id="tab-digijava" aria-controls="digijava" aria-selected="false" tabindex="-1">
+              <span class="tab-icon">02</span>
               <span>
                 <strong>DigiJava</strong>
                 <small>Jeu / Remaster</small>
               </span>
             </button>
             <button class="app-tab" type="button" role="tab" id="tab-isulte" aria-controls="isulte" aria-selected="false" tabindex="-1">
-              <span class="tab-icon">02</span>
+              <span class="tab-icon">03</span>
               <span>
                 <strong>Legend of Isulte</strong>
                 <small>Jeu / RPG</small>
               </span>
             </button>
             <button class="app-tab" type="button" role="tab" id="tab-easycrud" aria-controls="easycrud" aria-selected="false" tabindex="-1">
-              <span class="tab-icon">03</span>
+              <span class="tab-icon">04</span>
               <span>
                 <strong>EasyCRUD</strong>
                 <small>Web / Bibliothèque</small>
               </span>
             </button>
             <button class="app-tab" type="button" role="tab" id="tab-grainesdegenie" aria-controls="grainesdegenie" aria-selected="false" tabindex="-1">
-              <span class="tab-icon">04</span>
+              <span class="tab-icon">05</span>
               <span>
                 <strong>Graines de Génie</strong>
                 <small>Jeu / Préservation</small>
               </span>
             </button>
-            <button class="app-tab" type="button" role="tab" id="tab-autonewspaper" aria-controls="autonewspaper" aria-selected="false" tabindex="-1">
-              <span class="tab-icon">05</span>
-              <span>
-                <strong>autonewspaper</strong>
-                <small>Outil / Presse</small>
-              </span>
-            </button>
           </div>
 
           <div class="app-stage">
-            <article class="app-card" id="digijava" role="tabpanel" aria-labelledby="tab-digijava" tabindex="0">
+            <article class="app-card" id="autonewspaper" role="tabpanel" aria-labelledby="tab-autonewspaper" tabindex="0">
+              <div class="project-gallery" role="group" aria-label="Captures d’Autonewspaper, faites défiler horizontalement" tabindex="0">
+                <figure>
+                  <a href="assets/autonewspaper_une.png" target="_blank" rel="noopener">
+                    <img src="assets/autonewspaper_une.webp" width="755" height="640" loading="lazy" alt="La une d’une édition d’Autonewspaper : un bandeau bleu avec le titre « Le Journal du Jour », la date et les rubriques, puis une grande photo floutée et l’article principal, sur la sortie de deux modèles d’IA, avec les autres médias qui en parlent.">
+                  </a>
+                  <figcaption>La une du 22 décembre 2026 — photos floutées</figcaption>
+                </figure>
+                <figure>
+                  <a href="assets/autonewspaper_rubrique.png" target="_blank" rel="noopener">
+                    <img src="assets/autonewspaper_rubrique.webp" width="766" height="640" loading="lazy" alt="La rubrique « Veille technologique » en thème sombre : un article d’ouverture, puis deux autres, chacun avec sa photo floutée, son média, son heure et les autres médias qui en parlent.">
+                  </a>
+                  <figcaption>La veille technologique, en thème sombre</figcaption>
+                </figure>
+              </div>
+              <div class="app-card-header">
+                <span class="app-kicker">Outil · Presse</span>
+                <span class="app-state">Fonctionnel</span>
+              </div>
+              <h3>Autonewspaper</h3>
+              <p>
+                Un journal quotidien sur mes sujets, fabriqué chaque matin sur mon PC à partir des flux RSS de la presse française. Je choisis des rubriques, des mots-clés ou mes propres flux&nbsp;; le script lit tout en parallèle, regroupe les articles qui parlent du même événement et fait monter ceux que plusieurs rédactions reprennent. La première version s’appuyait sur l’API d’OpenAI. Je l’ai réécrite sans IA&nbsp;: plus de clé ni de compte, et les résumés sont ceux des rédactions, jamais un texte inventé. Les éditions restent chez soi, car titres et photos appartiennent aux médias.
+              </p>
+              <dl class="project-specs">
+                <div>
+                  <dt>Langage</dt>
+                  <dd>Python</dd>
+                </div>
+                <div>
+                  <dt>Sources</dt>
+                  <dd>67 flux RSS</dd>
+                </div>
+                <div>
+                  <dt>Coût</dt>
+                  <dd>Gratuit, sans IA</dd>
+                </div>
+              </dl>
+              <a class="project-repo" href="https://github.com/kaiminus123/autonewspaper">Voir le dépôt</a>
+            </article>
+
+            <article class="app-card" id="digijava" role="tabpanel" aria-labelledby="tab-digijava" tabindex="0" hidden>
               <div class="project-gallery" role="group" aria-label="Captures de DigiJava, faites défiler horizontalement" tabindex="0">
                 <figure>
                   <a href="assets/digijava_main.png" target="_blank" rel="noopener">
@@ -314,46 +354,6 @@
                 </div>
               </dl>
               <a class="project-repo" href="https://github.com/kaiminus123/graines-de-genie-2000-fixes">Voir le dépôt</a>
-            </article>
-
-            <article class="app-card" id="autonewspaper" role="tabpanel" aria-labelledby="tab-autonewspaper" tabindex="0" hidden>
-              <div class="project-gallery" role="group" aria-label="Captures d’autonewspaper, faites défiler horizontalement" tabindex="0">
-                <figure>
-                  <a href="assets/autonewspaper_une.png" target="_blank" rel="noopener">
-                    <img src="assets/autonewspaper_une.webp" width="755" height="640" loading="lazy" alt="La une d’une édition d’autonewspaper : un bandeau bleu avec le titre « Le Journal du Jour », la date et les rubriques, puis une grande photo floutée et l’article principal, sur la sortie de deux modèles d’IA, avec les autres médias qui en parlent.">
-                  </a>
-                  <figcaption>La une du 22 décembre 2026 — photos floutées</figcaption>
-                </figure>
-                <figure>
-                  <a href="assets/autonewspaper_rubrique.png" target="_blank" rel="noopener">
-                    <img src="assets/autonewspaper_rubrique.webp" width="766" height="640" loading="lazy" alt="La rubrique « Veille technologique » en thème sombre : un article d’ouverture, puis deux autres, chacun avec sa photo floutée, son média, son heure et les autres médias qui en parlent.">
-                  </a>
-                  <figcaption>La veille technologique, en thème sombre</figcaption>
-                </figure>
-              </div>
-              <div class="app-card-header">
-                <span class="app-kicker">Outil · Presse</span>
-                <span class="app-state">Fonctionnel</span>
-              </div>
-              <h3>autonewspaper</h3>
-              <p>
-                Un journal quotidien sur mes sujets, fabriqué chaque matin sur mon PC à partir des flux RSS de la presse française. Je choisis des rubriques, des mots-clés ou mes propres flux&nbsp;; le script lit tout en parallèle, regroupe les articles qui parlent du même événement et fait monter ceux que plusieurs rédactions reprennent. La première version s’appuyait sur l’API d’OpenAI. Je l’ai réécrite sans IA&nbsp;: plus de clé ni de compte, et les résumés sont ceux des rédactions, jamais un texte inventé. Les éditions restent chez soi, car titres et photos appartiennent aux médias.
-              </p>
-              <dl class="project-specs">
-                <div>
-                  <dt>Langage</dt>
-                  <dd>Python</dd>
-                </div>
-                <div>
-                  <dt>Sources</dt>
-                  <dd>67 flux RSS</dd>
-                </div>
-                <div>
-                  <dt>Coût</dt>
-                  <dd>Gratuit, sans IA</dd>
-                </div>
-              </dl>
-              <a class="project-repo" href="https://github.com/kaiminus123/autonewspaper">Voir le dépôt</a>
             </article>
           </div>
         </div>

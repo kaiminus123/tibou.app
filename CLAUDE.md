@@ -172,13 +172,13 @@ Cinq projets réels sont présentés (les 4 apps placeholder d'origine ont été
 
 | Projet | Nature | Dépôt |
 | --- | --- | --- |
+| **Autonewspaper** | Journal quotidien généré en Python à partir des flux RSS de la presse française, sans IA (réécrit le 22/12/2026, la première version utilisait l'API d'OpenAI) | `kaiminus123/autonewspaper` — **public**, lien « Voir le dépôt » sur la fiche |
 | **DigiJava** | Digimon World remasterisé, réécrit intégralement en Java 25 / LibGDX à partir des assets originaux. **Garder le crédit « sprites © Bandai, extraits par Romsstar »** sur la fiche : l'auteur des extractions le demande | `kaiminus123/Digimon-World---Java-Edition` — privé, ouverture prévue |
 | **Legend of Isulte** | RPG 2D réécrit en Java 25 (août 2026) : moteur fait main au-dessus de Swing, boucle unique à pas fixe, cartes Tiled, dialogues en JSON. Quelques bibliothèques (Jackson, SQLite, JLayer) : **ne plus écrire « aucune dépendance »**. Pas encore visibles en jeu : PNJ (aucun sur la carte actuelle) et sauvegardes (« Charger partie » désactivé) | `kaiminus123/Isulte` — privé |
 | **EasyCRUD** | Bibliothèque Spring Boot : `AbstractController<D, E>` fournit les cinq endpoints REST à partir du DTO et de l'entité, chacun surchargeable | aucun dépôt publié |
 | **Graines de Génie** | Correctif de compatibilité (`ddraw.dll` maison en C++) qui rend *Graines de Génie CE2* (TLC-Edusoft, 2000) jouable sous Windows 11, sans le CD | `kaiminus123/graines-de-genie-2000-fixes` — **public**, lien « Voir le dépôt » sur la fiche. L'image du CD n'est pas publiée : demande d'autorisation envoyée à l'ayant droit le 22/12/2026. **Ne rien mettre en ligne du jeu sans accord écrit** |
-| **autonewspaper** | Journal quotidien généré en Python à partir des flux RSS de la presse française, sans IA (réécrit le 22/12/2026, la première version utilisait l'API d'OpenAI) | `kaiminus123/autonewspaper` — **public**, lien « Voir le dépôt » sur la fiche |
 
-Graines de Génie et autonewspaper ont un lien de dépôt public ; les autres fiches restent en « Dépôt privé » (voir « Anatomie d'une fiche projet » pour les passer en lien le moment venu).
+Graines de Génie et Autonewspaper ont un lien de dépôt public ; les autres fiches restent en « Dépôt privé » (voir « Anatomie d'une fiche projet » pour les passer en lien le moment venu).
 
 Le contenu de la fiche EasyCRUD reprend l'API réelle visible sur les captures : `AbstractController<D, E> implements IController<D, E>`, un `ICrudService` injecté, et les signatures `getAll`, `get`, `create`, `update`, `delete`. **Si l'API bouge, corriger l'extrait de code de la fiche en même temps** — c'est le seul endroit du site qui affirme quelque chose de vérifiable sur le code.
 
@@ -187,7 +187,7 @@ Côté visuels, les deux projets ont de vraies captures :
 - **DigiJava** : `digijava_main.png` (moteur de jeu, personnage derrière la maison ; sert aussi d'`og:image`), `digijava_editor.png` (éditeur, découpe) et `digijava_placement.png` (éditeur, placement). D'autres suivront, dont la modélisation des Digimon.
 - **Legend of Isulte** : `isulte_menu.png` (écran-titre), `isulte_main.png` (village de Firma, potager et ferme) et `isulte_entree.png` (entrée sud du village), rendus 1280 × 720 du moteur réécrit.
 - **Graines de Génie** : `gdg_jardin.png` (le jardin) et `gdg_joueur.png` (écran du joueur), captures 800 × 600 du jeu corrigé.
-- **autonewspaper** : `autonewspaper_une.png` et `autonewspaper_rubrique.png`, tirées de la vraie édition du 22/12/2026. Titres, médias et heures sont réels ; **les photos sont floutées et les chapôs retirés**, car ils appartiennent aux médias. Garder ces deux précautions pour toute nouvelle capture.
+- **Autonewspaper** : `autonewspaper_une.png` et `autonewspaper_rubrique.png`, tirées de la vraie édition du 22/12/2026. Titres, médias et heures sont réels ; **les photos sont floutées et les chapôs retirés**, car ils appartiennent aux médias. Garder ces deux précautions pour toute nouvelle capture.
 
 Les placeholders SVG ne sont plus référencés ; ils restent versionnés comme gabarits pour un futur projet sans capture.
 
