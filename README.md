@@ -12,7 +12,7 @@ Site statique : trois fichiers, aucune dépendance, aucune étape de build. Ouvr
 npx --yes serve --listen 4173 .
 ```
 
-Le thème suit la saison (printemps, été, automne, hiver) selon la date du visiteur. Pour en voir un autre : `?saison=ete` dans l'adresse.
+Le thème suit la saison (printemps, été, automne, hiver) selon la date du visiteur. Pour en voir un autre : `?saison=ete` dans l'adresse. Noël, le Nouvel An et Halloween ont leur animation : `?fete=noel`, `?fete=nouvel-an`, `?fete=halloween`.
 
 ## Projets présentés
 

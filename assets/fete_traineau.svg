@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 640 220">
+  <style>
+    .leg { animation: gallop .5s ease-in-out infinite alternate; }
+    .back { animation-direction: alternate-reverse; }
+    .star { animation: twinkle 1.1s ease-in-out infinite alternate; }
+    .late { animation-delay: -.6s; }
+    @keyframes gallop { from { transform: rotate(-24deg); } to { transform: rotate(24deg); } }
+    @keyframes twinkle { from { opacity: .15; } to { opacity: 1; } }
+    @media (prefers-reduced-motion: reduce) { .leg, .star { animation: none; } }
+  </style>
+  <defs>
+    <linearGradient id="red" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f0384a"/><stop offset="1" stop-color="#a5142a"/></linearGradient>
+    <linearGradient id="fur" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b9824f"/><stop offset="1" stop-color="#85552e"/></linearGradient>
+    <g id="deer">
+      <g stroke="#6f4424" stroke-width="8" stroke-linecap="round" fill="none">
+        <g transform="translate(24 62)"><path class="leg back" d="M0 0 L-8 26 L-20 44"/></g>
+        <g transform="translate(76 62)"><path class="leg back" d="M0 0 L12 24 L6 44"/></g>
+      </g>
+      <path d="M12 38 Q-4 30 -6 18 Q8 20 18 30 Z" fill="#f4e6d2"/>
+      <path d="M10 48 C10 28 34 26 56 28 C72 28 80 20 88 4 L108 14 C104 36 96 64 78 68 C56 74 10 76 10 48 Z" fill="url(#fur)"/>
+      <g stroke="#8a5730" stroke-width="8" stroke-linecap="round" fill="none">
+        <g transform="translate(30 62)"><path class="leg" d="M0 0 L-6 26 L-16 44"/></g>
+        <g transform="translate(82 60)"><path class="leg" d="M0 0 L14 22 L10 44"/></g>
+      </g>
+      <g stroke="#e6c79c" stroke-width="4.5" stroke-linecap="round" fill="none">
+        <path d="M94 -10 C88 -26 78 -30 72 -44 M87 -24 L74 -26 M80 -34 L84 -48"/>
+        <path d="M102 -10 C104 -26 98 -34 102 -50 M103 -26 L114 -36 M100 -38 L90 -48"/>
+      </g>
+      <path d="M86 -4 L74 -12 L88 -12 Z" fill="#85552e"/>
+      <path d="M84 4 C82 -12 98 -16 108 -10 L128 2 C134 8 130 16 122 16 L106 16 C96 18 86 14 84 4 Z" fill="#b9824f"/>
+      <circle cx="107" cy="-1" r="2.8" fill="#20140c"/>
+      <path d="M83 14 L105 24" stroke="#f0384a" stroke-width="6" stroke-linecap="round"/>
+      <circle cx="94" cy="24" r="4" fill="#ffd84d"/>
+      <path d="M52 28 C56 42 56 56 52 71" stroke="#f0384a" stroke-width="6" fill="none"/>
+    </g>
+    <path id="spark" d="M0 -9 L2.2 -2.2 L9 0 L2.2 2.2 L0 9 L-2.2 2.2 L-9 0 L-2.2 -2.2 Z"/>
+  </defs>
+
+  <g fill="#ffe28a">
+    <use class="star" xlink:href="#spark" href="#spark" x="20" y="118"/>
+    <use class="star late" xlink:href="#spark" href="#spark" x="44" y="168"/>
+    <use class="star late" xlink:href="#spark" href="#spark" x="10" y="190"/>
+    <use class="star" xlink:href="#spark" href="#spark" x="58" y="82"/>
+  </g>
+
+  <path d="M222 104 C290 122 330 118 366 112 M222 104 C330 140 440 112 508 100" stroke="#e8c15a" stroke-width="3" fill="none"/>
+  <use xlink:href="#deer" href="#deer" x="322" y="88"/>
+  <use xlink:href="#deer" href="#deer" x="474" y="76"/>
+  <circle cx="603" cy="83" r="13" fill="#ff3b3b" opacity=".3"/>
+  <circle cx="603" cy="83" r="6.5" fill="#ff3b3b"/>
+
+  <path d="M86 108 C62 86 76 46 104 44 C134 42 152 74 146 108 Z" fill="#8c6239"/>
+  <path d="M92 50 C98 38 114 38 120 49" stroke="#5f3f22" stroke-width="5" fill="none" stroke-linecap="round"/>
+  <rect x="74" y="66" width="28" height="28" rx="3" fill="#4fb36b" transform="rotate(-14 88 80)"/>
+  <path d="M85 66 L92 94 M74 83 L101 77" stroke="#ffe28a" stroke-width="4"/>
+
+  <path d="M146 128 C140 92 154 70 180 70 C206 70 218 94 214 128 Z" fill="url(#red)"/>
+  <path d="M145 112 H215" stroke="#23170f" stroke-width="9"/>
+  <rect x="174" y="105" width="15" height="14" rx="2" fill="none" stroke="#ffd84d" stroke-width="4"/>
+  <path d="M182 84 C196 92 208 98 220 102" stroke="#c71f35" stroke-width="17" stroke-linecap="round"/>
+  <path d="M212 99 L217 101" stroke="#fff" stroke-width="19" stroke-linecap="round"/>
+  <circle cx="226" cy="104" r="8" fill="#2f7d4a"/>
+  <circle cx="184" cy="50" r="19" fill="#f6c9a4"/>
+  <path d="M166 48 C160 76 176 92 190 90 C206 88 210 70 204 54 C196 62 178 62 166 48 Z" fill="#fff"/>
+  <path d="M184 59 C190 54 198 54 205 59 C198 64 190 64 184 59 Z" fill="#f1f1f1"/>
+  <circle cx="203" cy="51" r="4.5" fill="#ee9b7e"/>
+  <circle cx="193" cy="45" r="2.5" fill="#20140c"/>
+  <path d="M164 38 C166 14 188 8 202 34 Z" fill="url(#red)"/>
+  <path d="M170 24 C158 12 144 18 136 30 C148 28 156 32 164 38 Z" fill="#c71f35"/>
+  <path d="M163 39 C176 32 190 31 204 35" stroke="#fff" stroke-width="10" stroke-linecap="round" fill="none"/>
+  <circle cx="135" cy="32" r="8" fill="#fff"/>
+
+  <path d="M62 96 C48 76 66 62 78 78 C90 104 128 108 178 108 C212 108 226 98 236 84 C246 72 262 80 256 96 C248 134 222 156 184 156 L112 156 C80 156 66 130 62 96 Z" fill="url(#red)"/>
+  <path d="M64 96 C52 78 68 66 78 80 C90 104 128 109 178 109 C212 109 226 99 236 86 C246 74 261 81 256 96" stroke="#ffd84d" stroke-width="6" fill="none" stroke-linecap="round"/>
+  <path d="M104 132 C122 122 138 142 156 132 C174 122 190 142 210 130" stroke="#ffd84d" stroke-width="4" fill="none" stroke-linecap="round"/>
+  <path d="M112 156 L104 182 M196 154 L206 182" stroke="#d9a52b" stroke-width="6"/>
+  <path d="M66 172 C68 184 80 184 92 184 H236 C264 184 276 168 266 152" stroke="#ffd84d" stroke-width="7" fill="none" stroke-linecap="round"/>
+</svg>

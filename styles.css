@@ -121,6 +121,104 @@ a {
   opacity: 0.36;
 }
 
+/* Fêtes : éléments ajoutés par script.js les jours concernés, jamais cliquables. */
+.fete-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.fete-layer img {
+  position: absolute;
+  height: auto;
+}
+
+.fete-noel img {
+  top: 42%;
+  right: 100%;
+  width: clamp(210px, 28vw, 360px);
+  animation:
+    fete-flight 26s linear infinite,
+    fete-bob 1.7s ease-in-out infinite alternate;
+}
+
+.fete-halloween img {
+  right: 2vw;
+  bottom: -8px;
+  width: clamp(170px, 27vw, 350px);
+  filter: drop-shadow(0 0 34px color-mix(in srgb, var(--orange) 45%, transparent));
+  transform-origin: 50% 100%;
+  animation: fete-lurk 15s ease-in-out infinite;
+}
+
+.fete-sky {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+
+.fete-greeting {
+  width: fit-content;
+  margin: 0 0 28px;
+  background: linear-gradient(100deg, var(--yellow), var(--orange), var(--accent-alt), var(--violet));
+  background-clip: text;
+  color: transparent;
+  font-size: clamp(30px, 5vw, 62px);
+  font-weight: 800;
+  line-height: 1.1;
+}
+
+/* Le traîneau traverse en 12 s environ, puis laisse la page tranquille. */
+@keyframes fete-flight {
+  0% {
+    translate: 0;
+  }
+
+  46%,
+  100% {
+    translate: calc(100vw + 100%);
+  }
+}
+
+@keyframes fete-bob {
+  from {
+    transform: translateY(-14px) rotate(-3deg);
+  }
+
+  to {
+    transform: translateY(14px) rotate(2deg);
+  }
+}
+
+/* La citrouille guette au ras de l'écran, surgit, puis se cache. */
+@keyframes fete-lurk {
+  0%,
+  100% {
+    transform: translateY(112%);
+  }
+
+  10%,
+  38% {
+    transform: translateY(42%);
+  }
+
+  42% {
+    transform: translateY(-3%) scale(1.12) rotate(-4deg);
+  }
+
+  45% {
+    transform: translateY(0) scale(1.06) rotate(4deg);
+  }
+
+  48%,
+  82% {
+    transform: translateY(0);
+  }
+}
+
 .site-header {
   position: sticky;
   top: 0;
@@ -807,5 +905,9 @@ a.project-repo::before {
 
   #code-canvas {
     display: none;
+  }
+
+  .fete-layer img {
+    animation: none !important;
   }
 }

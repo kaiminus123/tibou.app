@@ -80,13 +80,17 @@ let streams = [];
 let particles = [];
 let animationFrame;
 
-function resetCanvas() {
+function fitCanvas(target, targetContext) {
   const pixelRatio = Math.min(window.devicePixelRatio || 1, 2);
-  canvas.width = Math.floor(window.innerWidth * pixelRatio);
-  canvas.height = Math.floor(window.innerHeight * pixelRatio);
-  canvas.style.width = `${window.innerWidth}px`;
-  canvas.style.height = `${window.innerHeight}px`;
-  context.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
+  target.width = Math.floor(window.innerWidth * pixelRatio);
+  target.height = Math.floor(window.innerHeight * pixelRatio);
+  target.style.width = `${window.innerWidth}px`;
+  target.style.height = `${window.innerHeight}px`;
+  targetContext.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
+}
+
+function resetCanvas() {
+  fitCanvas(canvas, context);
 
   const count = Math.max(26, Math.floor(window.innerWidth / 38));
   streams = Array.from({ length: count }, (_, index) => ({
@@ -178,7 +182,9 @@ function draw() {
   animationFrame = requestAnimationFrame(draw);
 }
 
-if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+if (!reducedMotion) {
   resetCanvas();
   draw();
   window.addEventListener("resize", () => {
@@ -186,4 +192,151 @@ if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
     resetCanvas();
     draw();
   });
+}
+
+// Fêtes : `data-fete` est posé par le script du <head>. Rien n'est chargé les autres jours.
+function addFeteImage(name, src) {
+  const layer = document.createElement("div");
+  const image = document.createElement("img");
+
+  layer.className = `fete-layer fete-${name}`;
+  layer.setAttribute("aria-hidden", "true");
+  image.src = src;
+  image.alt = "";
+  layer.append(image);
+  document.body.append(layer);
+}
+
+function addNewYearGreeting() {
+  const now = new Date();
+  const year = now.getMonth() === 0 ? now.getFullYear() : now.getFullYear() + 1;
+  const greeting = document.createElement("p");
+
+  greeting.className = "fete-greeting";
+  greeting.lang = "en";
+  greeting.textContent = `Happy New Year ${year}`;
+  document.querySelector(".hero-content").prepend(greeting);
+}
+
+function startFireworks() {
+  const sky = document.createElement("canvas");
+  const skyContext = sky.getContext("2d");
+  const hues = readColors(["--pink", "--green", "--yellow", "--orange", "--blue", "--violet"]);
+  const pick = (list) => list[Math.floor(Math.random() * list.length)];
+  const gravity = 90;
+  let rockets = [];
+  let sparks = [];
+  let nextLaunch = 0;
+  let previous = performance.now();
+
+  sky.className = "fete-sky";
+  sky.setAttribute("aria-hidden", "true");
+  document.body.prepend(sky);
+  fitCanvas(sky, skyContext);
+  window.addEventListener("resize", () => fitCanvas(sky, skyContext));
+
+  function launch() {
+    const targetY = window.innerHeight * (0.12 + Math.random() * 0.38);
+
+    rockets.push({
+      x: window.innerWidth * (0.08 + Math.random() * 0.84),
+      y: window.innerHeight,
+      targetY,
+      speed: (window.innerHeight - targetY) / (0.9 + Math.random() * 0.4),
+      color: pick(hues),
+    });
+  }
+
+  function explode(rocket) {
+    const count = 120 + Math.floor(Math.random() * 50);
+    const power = 130 + Math.random() * 130;
+    const second = pick(hues);
+
+    for (let index = 0; index < count; index += 1) {
+      const angle = (index / count) * Math.PI * 2;
+      const speed = power * (index % 3 === 0 ? 0.3 + Math.random() * 0.3 : 0.8 + Math.random() * 0.3);
+
+      sparks.push({
+        x: rocket.x,
+        y: rocket.y,
+        vx: Math.cos(angle) * speed,
+        vy: Math.sin(angle) * speed,
+        age: 0,
+        life: 1.2 + Math.random(),
+        color: index % 3 === 0 ? second : rocket.color,
+      });
+    }
+  }
+
+  // Une traînée longue et pâle, une courte et vive : la tête paraît plus lumineuse.
+  function streak(x, y, vx, vy, color, alpha) {
+    skyContext.strokeStyle = color;
+
+    [[0.32, 0.35], [0.1, 1]].forEach(([length, strength]) => {
+      skyContext.globalAlpha = alpha * strength;
+      skyContext.beginPath();
+      skyContext.moveTo(x - vx * length, y - vy * length);
+      skyContext.lineTo(x, y);
+      skyContext.stroke();
+    });
+  }
+
+  function drawSky(now) {
+    // Durée bornée : au retour d'un onglet en arrière-plan, l'animation ne saute pas.
+    const delta = Math.min((now - previous) / 1000, 0.05);
+    previous = now;
+    nextLaunch -= delta;
+
+    if (nextLaunch <= 0) {
+      launch();
+      nextLaunch = 0.25 + Math.random() * 0.6;
+    }
+
+    skyContext.clearRect(0, 0, window.innerWidth, window.innerHeight);
+    skyContext.lineWidth = 2.6;
+    skyContext.lineCap = "round";
+
+    rockets = rockets.filter((rocket) => {
+      rocket.y -= rocket.speed * delta;
+      streak(rocket.x, rocket.y, 0, -rocket.speed, rocket.color, 0.8);
+
+      if (rocket.y > rocket.targetY) {
+        return true;
+      }
+
+      explode(rocket);
+      return false;
+    });
+
+    const drag = Math.exp(-delta * 1.4);
+
+    sparks = sparks.filter((spark) => {
+      spark.age += delta;
+      spark.vx *= drag;
+      spark.vy = spark.vy * drag + gravity * delta;
+      spark.x += spark.vx * delta;
+      spark.y += spark.vy * delta;
+      streak(spark.x, spark.y, spark.vx, spark.vy, spark.color, Math.max(0, 1 - (spark.age / spark.life) ** 2));
+
+      return spark.age < spark.life;
+    });
+
+    requestAnimationFrame(drawSky);
+  }
+
+  requestAnimationFrame(drawSky);
+}
+
+const fete = document.documentElement.dataset.fete;
+
+if (fete === "noel" && !reducedMotion) {
+  addFeteImage("noel", "assets/fete_traineau.svg");
+} else if (fete === "halloween") {
+  addFeteImage("halloween", "assets/fete_citrouille.svg");
+} else if (fete === "nouvel-an") {
+  addNewYearGreeting();
+
+  if (!reducedMotion) {
+    startFireworks();
+  }
 }

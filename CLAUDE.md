@@ -54,6 +54,22 @@ Le site change de thème selon la date du visiteur. Bornes fixes, à un jour pr�
 - `--on-accent-alt` est le texte posé sur `--accent-alt` (bouton principal). Garder un contraste d'au moins 4,5:1 si une couleur change.
 - Les particules sont décrites dans l'objet `seasonal` de `script.js` et lisent leurs couleurs dans les variables CSS. Le canvas est masqué par `prefers-reduced-motion` ; les couleurs de saison, elles, restent.
 
+## Fêtes
+
+Quelques jours par an, une animation s'ajoute au thème de saison. Le script du `<head>` pose `data-fete`, `script.js` ajoute les éléments ; les autres jours, rien n'est chargé.
+
+| `data-fete` | Date | Effet |
+| --- | --- | --- |
+| `noel` | 24 et 25 décembre | le traîneau (`assets/fete_traineau.svg`) traverse le milieu de l'écran toutes les 26 s |
+| `nouvel-an` | 1er janvier | feu d'artifice derrière le contenu et « Happy New Year » suivi de l'année, calculée |
+| `halloween` | 31 octobre | la citrouille (`assets/fete_citrouille.svg`) guette en bas à droite, surgit, puis se cache |
+
+- **Aperçu** : `?fete=noel`, `nouvel-an` ou `halloween`. La saison correspondante est appliquée en même temps.
+- Ajouter une fête = une entrée dans `feteDays` (clé : mois × 100 + jour) et `feteSeasons` dans `index.html`, puis son cas en fin de `script.js`.
+- Les éléments décoratifs portent `aria-hidden` et `pointer-events: none` : ils ne gênent ni les clics ni les lecteurs d'écran.
+- `prefers-reduced-motion` : pas de traîneau ni de feu d'artifice, citrouille immobile, message du Nouvel An conservé.
+- Les SVG sont chargés par `<img>` : leurs couleurs sont en dur, comme pour les visuels provisoires.
+
 ## Conventions HTML
 
 - `lang="fr"`, tout le contenu visible est en français (y compris les `aria-label`).

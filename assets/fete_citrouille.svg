@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 400">
+  <style>
+    .fire { animation: flicker 2.3s linear infinite; }
+    .pupil { animation: stare 6s ease-in-out infinite; }
+    @keyframes flicker { 0%, 100% { opacity: 1; } 12% { opacity: .82; } 20% { opacity: 1; } 46% { opacity: .74; } 54% { opacity: .96; } 78% { opacity: .84; } }
+    @keyframes stare { 0%, 40%, 100% { transform: translateX(-9px); } 50%, 90% { transform: translateX(9px); } }
+    @media (prefers-reduced-motion: reduce) { .fire, .pupil { animation: none; } }
+  </style>
+  <defs>
+    <radialGradient id="rind" cx=".5" cy=".3" r=".8"><stop offset="0" stop-color="#ff9a2e"/><stop offset=".55" stop-color="#d95a0c"/><stop offset="1" stop-color="#6d2203"/></radialGradient>
+    <radialGradient id="rib" cx=".5" cy=".25" r=".85"><stop offset="0" stop-color="#ffab45"/><stop offset=".6" stop-color="#e0640f"/><stop offset="1" stop-color="#7d2a04"/></radialGradient>
+    <radialGradient id="flame" gradientUnits="userSpaceOnUse" cx="220" cy="270" r="190"><stop offset="0" stop-color="#fffbc4"/><stop offset=".45" stop-color="#ffd22e"/><stop offset="1" stop-color="#ff6a00"/></radialGradient>
+    <radialGradient id="halo"><stop offset="0" stop-color="#ff8a1f" stop-opacity=".55"/><stop offset="1" stop-color="#ff8a1f" stop-opacity="0"/></radialGradient>
+    <g id="face">
+      <path d="M78 148 L190 206 C172 236 108 228 78 148 Z"/>
+      <path d="M362 148 L250 206 C268 236 332 228 362 148 Z"/>
+      <path d="M220 214 L238 250 L220 242 L202 250 Z"/>
+      <path d="M58 246 C84 268 104 274 122 276 L134 306 L150 279 C166 282 180 283 192 283 L206 316 L222 283 C238 283 256 282 272 279 L290 308 L304 275 C330 272 356 266 382 246 C376 304 340 352 292 368 L280 338 L262 374 C248 377 236 378 226 378 L212 344 L196 377 C184 376 172 374 162 371 L148 338 L134 362 C94 340 64 300 58 246 Z"/>
+    </g>
+  </defs>
+  <ellipse class="fire" cx="220" cy="230" rx="218" ry="170" fill="url(#halo)"/>
+  <path d="M206 84 C208 54 190 36 164 26 C182 8 222 8 238 38 C246 54 242 70 246 86 Z" fill="#4c5a22"/>
+  <path d="M216 80 C218 52 208 34 188 24 M232 80 C232 58 228 42 218 28" stroke="#2f3a13" stroke-width="5" fill="none"/>
+  <ellipse cx="92" cy="232" rx="76" ry="138" fill="url(#rind)"/>
+  <ellipse cx="348" cy="232" rx="76" ry="138" fill="url(#rind)"/>
+  <ellipse cx="150" cy="232" rx="82" ry="153" fill="url(#rib)"/>
+  <ellipse cx="290" cy="232" rx="82" ry="153" fill="url(#rib)"/>
+  <ellipse cx="220" cy="233" rx="72" ry="159" fill="url(#rib)"/>
+  <path d="M62 128 C104 128 154 152 196 190 M378 128 C336 128 286 152 244 190" stroke="#5a1b02" stroke-width="13" fill="none" stroke-linecap="round"/>
+  <use href="#face" fill="#3a0f00" stroke="#3a0f00" stroke-width="13" stroke-linejoin="round"/>
+  <use class="fire" href="#face" fill="url(#flame)"/>
+  <g class="pupil" fill="#1a0500">
+    <ellipse cx="142" cy="201" rx="6" ry="17"/>
+    <ellipse cx="298" cy="201" rx="6" ry="17"/>
+  </g>
+</svg>
