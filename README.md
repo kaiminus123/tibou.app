@@ -12,6 +12,8 @@ Site statique : trois fichiers, aucune dépendance, aucune étape de build. Ouvr
 npx --yes serve --listen 4173 .
 ```
 
+Le thème suit la saison (printemps, été, automne, hiver) selon la date du visiteur. Pour en voir un autre : `?saison=ete` dans l'adresse.
+
 ## Projets présentés
 
 | Projet | Nature |

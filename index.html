@@ -20,6 +20,17 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;800&family=JetBrains+Mono:wght@400;700;800&display=swap">
+    <script>
+      // Saison du jour, posée avant le premier affichage. Aperçu : ?saison=printemps|ete|automne|hiver
+      (() => {
+        const seasons = ["printemps", "ete", "automne", "hiver"];
+        const asked = new URLSearchParams(location.search).get("saison");
+        const now = new Date();
+        const day = (now.getMonth() + 1) * 100 + now.getDate();
+        const current = day < 320 || day >= 1221 ? "hiver" : day < 621 ? "printemps" : day < 922 ? "ete" : "automne";
+        document.documentElement.dataset.season = seasons.includes(asked) ? asked : current;
+      })();
+    </script>
     <link rel="stylesheet" href="styles.css">
   </head>
   <body>

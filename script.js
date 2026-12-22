@@ -64,8 +64,20 @@ function revealMail() {
 const canvas = document.querySelector("#code-canvas");
 const context = canvas.getContext("2d");
 const tokens = ["const", "app", "=>", "{}", "UI", "build", "ship", "web", "async", "route", "#f92672", "#a6e22e"];
-const colors = ["#f92672", "#a6e22e", "#66d9ef", "#e6db74", "#fd971f", "#ae81ff"];
+const rootStyle = getComputedStyle(document.documentElement);
+const readColors = (names) => names.map((name) => rootStyle.getPropertyValue(name).trim());
+const colors = readColors(["--accent", "--accent-alt", "--glow-1", "--glow-2"]);
+
+// Ce qui se mêle aux bouts de code selon la saison. `fall` négatif : la particule monte.
+const seasonal = {
+  printemps: { shape: drawPetal, colors: ["--glow-1", "--text"], fall: 0.8, sway: 0.5, size: 7 },
+  ete: { shape: drawFirefly, colors: ["--accent", "--glow-1"], fall: -0.35, sway: 0.4, size: 3 },
+  automne: { shape: drawLeaf, colors: ["--accent", "--accent-alt", "--glow-1"], fall: 1, sway: 0.7, size: 9 },
+  hiver: { shape: drawDot, colors: ["--text", "--accent"], fall: 0.9, sway: 0.3, size: 3 },
+}[document.documentElement.dataset.season];
+const particleColors = readColors(seasonal.colors);
 let streams = [];
+let particles = [];
 let animationFrame;
 
 function resetCanvas() {
@@ -84,6 +96,64 @@ function resetCanvas() {
     color: colors[index % colors.length],
     token: tokens[index % tokens.length],
   }));
+
+  particles = Array.from({ length: count }, (_, index) => ({
+    x: Math.random() * window.innerWidth,
+    y: Math.random() * window.innerHeight,
+    speed: seasonal.fall * (0.4 + Math.random() * 0.6),
+    size: seasonal.size * (0.7 + Math.random() * 0.6),
+    phase: Math.random() * Math.PI * 2,
+    color: particleColors[index % particleColors.length],
+  }));
+}
+
+function drawPetal(size) {
+  context.beginPath();
+  context.ellipse(0, 0, size, size * 0.55, 0, 0, Math.PI * 2);
+  context.fill();
+}
+
+function drawLeaf(size) {
+  context.beginPath();
+  context.moveTo(-size, 0);
+  context.quadraticCurveTo(0, -size * 0.9, size, 0);
+  context.quadraticCurveTo(0, size * 0.9, -size, 0);
+  context.fill();
+}
+
+function drawDot(size) {
+  context.beginPath();
+  context.arc(0, 0, size, 0, Math.PI * 2);
+  context.fill();
+}
+
+function drawFirefly(size) {
+  const alpha = context.globalAlpha;
+
+  drawDot(size);
+  context.globalAlpha = alpha * 0.25;
+  drawDot(size * 3);
+}
+
+function drawParticles() {
+  particles.forEach((particle) => {
+    particle.phase += 0.012;
+    particle.y += particle.speed;
+    particle.x += Math.sin(particle.phase) * seasonal.sway;
+
+    if (particle.y > window.innerHeight + 20 || particle.y < -20) {
+      particle.y = particle.speed > 0 ? -20 : window.innerHeight + 20;
+      particle.x = Math.random() * window.innerWidth;
+    }
+
+    context.save();
+    context.translate(particle.x, particle.y);
+    context.rotate(particle.phase);
+    context.fillStyle = particle.color;
+    context.globalAlpha = 0.75;
+    seasonal.shape(particle.size);
+    context.restore();
+  });
 }
 
 function draw() {
@@ -103,6 +173,7 @@ function draw() {
     }
   });
 
+  drawParticles();
   context.globalAlpha = 1;
   animationFrame = requestAnimationFrame(draw);
 }

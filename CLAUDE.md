@@ -36,6 +36,24 @@ Contrainte à préserver : pas d'étape de build. Toute évolution doit rester s
 - Le bloc `prefers-reduced-motion` en fin de fichier neutralise transitions, animations et le canvas. Toute nouvelle animation doit y rester compatible (préférer `animation`/`transition`, que ce bloc désactive automatiquement).
 - Cibles interactives : `min-height: 44px` minimum.
 
+## Thèmes de saison
+
+Le site change de thème selon la date du visiteur. Bornes fixes, à un jour près des dates astronomiques :
+
+| `data-season` | Début | Particules du canvas |
+| --- | --- | --- |
+| `printemps` | 20 mars | pétales |
+| `ete` | 21 juin | lucioles (elles montent) |
+| `automne` | 22 septembre | feuilles |
+| `hiver` | 21 décembre | neige |
+
+- Le petit script **en ligne dans le `<head>`** pose `data-season` sur `<html>` avant la feuille de style. Ne pas le déplacer dans `script.js` : la page s'afficherait un instant sans son thème.
+- **Voir une saison sans attendre** : `?saison=printemps`, `ete`, `automne` ou `hiver` dans l'adresse.
+- `styles.css` redéfinit pour chaque saison `--bg`, `--bg-deep`, `--panel`, `--panel-strong`, `--accent`, `--accent-alt`, `--on-accent-alt`, `--glow-1` et `--glow-2`. Sans JavaScript, `:root` donne le Monokai d'origine.
+- **Pour un accent d'interface, utiliser `--accent` / `--accent-alt`**, jamais `--green` / `--pink` : ces deux-là sont réservés à la coloration du code et aux pastilles, qui ne changent pas avec la saison.
+- `--on-accent-alt` est le texte posé sur `--accent-alt` (bouton principal). Garder un contraste d'au moins 4,5:1 si une couleur change.
+- Les particules sont décrites dans l'objet `seasonal` de `script.js` et lisent leurs couleurs dans les variables CSS. Le canvas est masqué par `prefers-reduced-motion` ; les couleurs de saison, elles, restent.
+
 ## Conventions HTML
 
 - `lang="fr"`, tout le contenu visible est en français (y compris les `aria-label`).
