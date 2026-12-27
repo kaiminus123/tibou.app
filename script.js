@@ -13,6 +13,8 @@ function selectTab(tab, moveFocus) {
     cards[index].hidden = !isActive;
   });
 
+  history.replaceState(null, "", `#${tab.getAttribute("aria-controls")}`);
+
   if (moveFocus) {
     tab.focus();
   }
@@ -44,6 +46,21 @@ tablist.addEventListener("keydown", (event) => {
   event.preventDefault();
   selectTab(tabs[next], true);
 });
+
+// Lien direct vers un projet : #kelloggs, #digijava…
+function openTabFromHash() {
+  const index = cards.findIndex((card) => `#${card.id}` === location.hash);
+
+  if (index === -1) {
+    return;
+  }
+
+  selectTab(tabs[index]);
+  cards[index].scrollIntoView();
+}
+
+window.addEventListener("hashchange", openTabFromHash);
+openTabFromHash();
 
 const mailLink = document.querySelector("#mail-link");
 
