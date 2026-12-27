@@ -84,6 +84,7 @@ Implémentation du pattern ARIA « tabs » — à respecter si des projets sont 
 - Chaque `.app-tab` : `role="tab"`, un `id` propre, `aria-controls` pointant vers son panneau, `aria-selected`, et `tabindex="-1"` sauf pour l'onglet actif (tabindex roving).
 - Chaque `.app-card` : `role="tabpanel"`, `aria-labelledby` vers son onglet, `tabindex="0"` (les panneaux ne contiennent pas d'élément focusable), et l'attribut `hidden` quand il est inactif.
 - `script.js` déduit tout de `aria-controls` — il n'y a pas de mapping à maintenir ailleurs. Ajouter un projet = ajouter un `<button role="tab">` et son `<article role="tabpanel">` avec des `id` cohérents, plus le numéro dans `.tab-icon`.
+- Chaque onglet finit par un pictogramme de type, `<svg class="tab-kind tab-kind-X">` : `jeu` (manette, violet), `outil` (clé, orange) ou `web` (chevrons, bleu). Il suit le premier mot du `<small>` (« Jeu / RPG »), qui donne l'information aux lecteurs d'écran : le SVG reste en `aria-hidden`. Nouveau type = un `<symbol id="kind-X">` avant `.app-layout` et une couleur `.tab-kind-X`.
 - La bascule se fait par l'attribut `hidden` (masquage réel, retiré de l'arbre d'accessibilité), pas par `opacity`. L'apparition est animée par le keyframe `app-card-in`.
 - Navigation clavier gérée : flèches (avec bouclage), `Home`, `End`.
 

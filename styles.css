@@ -499,7 +499,7 @@ h3 {
 
 .app-tab {
   display: grid;
-  grid-template-columns: 42px minmax(0, 1fr);
+  grid-template-columns: 42px minmax(0, 1fr) 24px;
   gap: 12px;
   align-items: center;
   width: 100%;
@@ -549,6 +549,29 @@ h3 {
   color: currentColor;
   font-size: 13px;
   opacity: 0.76;
+}
+
+/* Pictogramme du type de projet, à droite de l'onglet : une forme et une couleur par famille. */
+.tab-kind {
+  width: 24px;
+  height: 24px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.tab-kind-jeu {
+  color: var(--violet);
+}
+
+.tab-kind-outil {
+  color: var(--orange);
+}
+
+.tab-kind-web {
+  color: var(--blue);
 }
 
 .app-stage {
