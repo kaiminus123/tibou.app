@@ -11,7 +11,7 @@
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Tibou.app">
     <meta property="og:title" content="Tibou.app">
-    <meta property="og:description" content="Vitrine des projets de Tibou : Autonewspaper, DigiJava, Legend of Isulte, EasyCRUD et Graines de Génie.">
+    <meta property="og:description" content="Vitrine des projets de Tibou : Autonewspaper, DigiJava, Legend of Isulte, EasyCRUD, Graines de Génie et Invasion au pays de Kellogg’s.">
     <meta property="og:url" content="https://kaiminus123.github.io/tibou.app/">
     <meta property="og:image" content="https://kaiminus123.github.io/tibou.app/assets/digijava_main.png">
     <meta property="og:image:alt" content="Le moteur de DigiJava affichant une zone de village en vue isométrique.">
@@ -130,6 +130,13 @@
               <span class="tab-icon">05</span>
               <span>
                 <strong>Graines de Génie</strong>
+                <small>Jeu / Préservation</small>
+              </span>
+            </button>
+            <button class="app-tab" type="button" role="tab" id="tab-kelloggs" aria-controls="kelloggs" aria-selected="false" tabindex="-1">
+              <span class="tab-icon">06</span>
+              <span>
+                <strong>Pays de Kellogg’s</strong>
                 <small>Jeu / Préservation</small>
               </span>
             </button>
@@ -354,6 +361,52 @@
                 </div>
               </dl>
               <a class="project-repo" href="https://github.com/kaiminus123/graines-de-genie-2000-fixes">Voir le dépôt</a>
+            </article>
+
+            <article class="app-card" id="kelloggs" role="tabpanel" aria-labelledby="tab-kelloggs" tabindex="0" hidden>
+              <div class="project-gallery" role="group" aria-label="Captures d’Invasion au pays de Kellogg’s, faites défiler horizontalement" tabindex="0">
+                <figure>
+                  <a href="assets/kelloggs_niveau.png" target="_blank" rel="noopener">
+                    <img src="assets/kelloggs_niveau.webp" width="640" height="400" loading="lazy" alt="Le premier niveau d’Invasion au pays de Kellogg’s : Tony le tigre saute devant un arbre, face à un crocodile assis dans l’herbe, avec une éolienne et une grange en bois derrière eux.">
+                  </a>
+                  <figcaption>Le premier niveau — Tony face à un crocodile</figcaption>
+                </figure>
+                <figure>
+                  <a href="assets/kelloggs_titre.png" target="_blank" rel="noopener">
+                    <img src="assets/kelloggs_titre.webp" width="640" height="400" loading="lazy" alt="L’écran-titre d’Invasion au pays de Kellogg’s : dans une jungle dessinée, un grand crocodile et sa troupe s’approchent de Tony le tigre et des autres mascottes de céréales.">
+                  </a>
+                  <figcaption>L’écran-titre — la version française du CD</figcaption>
+                </figure>
+                <figure>
+                  <a href="assets/kelloggs_carte.png" target="_blank" rel="noopener">
+                    <img src="assets/kelloggs_carte.webp" width="640" height="400" loading="lazy" alt="La carte du jeu : une île vue de haut au milieu de la mer, avec des champs et des granges au sud, une jungle au centre et une montagne enneigée au nord.">
+                  </a>
+                  <figcaption>L’île et ses mondes — de la ferme à la montagne</figcaption>
+                </figure>
+              </div>
+              <div class="app-card-header">
+                <span class="app-kicker">Jeu · Préservation</span>
+                <span class="app-state">Jouable sous Windows 11</span>
+              </div>
+              <h3>Invasion au pays de Kellogg’s</h3>
+              <p>
+                Un jeu de plateforme de 1999 offert dans les boîtes de céréales, auquel je jouais sous Windows&nbsp;98. Son installeur 16&nbsp;bits ne se lance plus sur un PC actuel, et le jeu lui-même plantait au démarrage&nbsp;: il efface 40 lignes après la fin de l’écran, un bug d’origine que Windows&nbsp;98 laissait passer. J’ai corrigé son programme octet par octet, avec un script qui vérifie et explique chaque changement, puis écrit une DLL DirectDraw en C qui l’affiche à la résolution du bureau et survit à un Alt+Tab. Il se lance maintenant d’un double-clic, en français, sans installation ni CD. Projet de préservation non commercial&nbsp;: le jeu et ses personnages appartiennent à Kellogg’s et à Rauser Advertainment.
+              </p>
+              <dl class="project-specs">
+                <div>
+                  <dt>Langage</dt>
+                  <dd>C / Win32</dd>
+                </div>
+                <div>
+                  <dt>Approche</dt>
+                  <dd>Correctif et DLL</dd>
+                </div>
+                <div>
+                  <dt>Image du CD</dt>
+                  <dd>Archivée intacte</dd>
+                </div>
+              </dl>
+              <a class="project-repo" href="https://github.com/kaiminus123/kelloggs-tony2-restoration">Voir le dépôt</a>
             </article>
           </div>
         </div>

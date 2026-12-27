@@ -168,7 +168,7 @@ Pour les **visuels provisoires** (SVG dessinés à la main) : format 1280 × 540
 
 ## État actuel
 
-Cinq projets réels sont présentés (les 4 apps placeholder d'origine ont été supprimées) :
+Six projets réels sont présentés (les 4 apps placeholder d'origine ont été supprimées) :
 
 | Projet | Nature | Dépôt |
 | --- | --- | --- |
@@ -177,8 +177,9 @@ Cinq projets réels sont présentés (les 4 apps placeholder d'origine ont été
 | **Legend of Isulte** | RPG 2D réécrit en Java 25 (août 2026) : moteur fait main au-dessus de Swing, boucle unique à pas fixe, cartes Tiled, dialogues en JSON. Quelques bibliothèques (Jackson, SQLite, JLayer) : **ne plus écrire « aucune dépendance »**. Pas encore visibles en jeu : PNJ (aucun sur la carte actuelle) et sauvegardes (« Charger partie » désactivé) | `kaiminus123/Isulte` — privé |
 | **EasyCRUD** | Bibliothèque Spring Boot : `AbstractController<D, E>` fournit les cinq endpoints REST à partir du DTO et de l'entité, chacun surchargeable | aucun dépôt publié |
 | **Graines de Génie** | Correctif de compatibilité (`ddraw.dll` maison en C++) qui rend *Graines de Génie CE2* (TLC-Edusoft, 2000) jouable sous Windows 11, sans le CD | `kaiminus123/graines-de-genie-2000-fixes` — **public**, lien « Voir le dépôt » sur la fiche. L'image du CD n'est pas publiée : demande d'autorisation envoyée à l'ayant droit le 22/12/2026. **Ne rien mettre en ligne du jeu sans accord écrit** |
+| **Invasion au pays de Kellogg’s** | Jeu promotionnel de 1999 (Rauser Advertainment) restauré pour Windows 11 : `Tony2.exe` corrigé par script et `ddraw.dll` maison en C. **Garder la mention des ayants droit** (Kellogg’s, Rauser) sur la fiche | `kaiminus123/kelloggs-tony2-restoration` — **public**, lien « Voir le dépôt » sur la fiche. Contient le jeu et l’image du CD : choix de l’auteur, le 27/12/2026 |
 
-Graines de Génie et Autonewspaper ont un lien de dépôt public ; les autres fiches restent en « Dépôt privé » (voir « Anatomie d'une fiche projet » pour les passer en lien le moment venu).
+Graines de Génie, Autonewspaper et Invasion au pays de Kellogg’s ont un lien de dépôt public ; les autres fiches restent en « Dépôt privé » (voir « Anatomie d'une fiche projet » pour les passer en lien le moment venu).
 
 Le contenu de la fiche EasyCRUD reprend l'API réelle visible sur les captures : `AbstractController<D, E> implements IController<D, E>`, un `ICrudService` injecté, et les signatures `getAll`, `get`, `create`, `update`, `delete`. **Si l'API bouge, corriger l'extrait de code de la fiche en même temps** — c'est le seul endroit du site qui affirme quelque chose de vérifiable sur le code.
 
@@ -187,6 +188,7 @@ Côté visuels, les deux projets ont de vraies captures :
 - **DigiJava** : `digijava_main.png` (moteur de jeu, personnage derrière la maison ; sert aussi d'`og:image`), `digijava_editor.png` (éditeur, découpe) et `digijava_placement.png` (éditeur, placement). D'autres suivront, dont la modélisation des Digimon.
 - **Legend of Isulte** : `isulte_menu.png` (écran-titre), `isulte_main.png` (village de Firma, potager et ferme) et `isulte_entree.png` (entrée sud du village), rendus 1280 × 720 du moteur réécrit.
 - **Graines de Génie** : `gdg_jardin.png` (le jardin) et `gdg_joueur.png` (écran du joueur), captures 800 × 600 du jeu corrigé.
+- **Invasion au pays de Kellogg’s** : `kelloggs_niveau.png`, `kelloggs_titre.png` et `kelloggs_carte.png`, images 640 × 400 du jeu, sans les bandes noires de l’écran.
 - **Autonewspaper** : `autonewspaper_une.png` et `autonewspaper_rubrique.png`, tirées de la vraie édition du 22/12/2026. Titres, médias et heures sont réels ; **les photos sont floutées et les chapôs retirés**, car ils appartiennent aux médias. Garder ces deux précautions pour toute nouvelle capture.
 
 Les placeholders SVG ne sont plus référencés ; ils restent versionnés comme gabarits pour un futur projet sans capture.
@@ -208,7 +210,7 @@ Mécanique, dans `script.js` :
 - `click` est le filet de sécurité : le gestionnaire s'exécute avant l'action par défaut du navigateur, donc le `href` est déjà bon au moment de la navigation. Il doit rester **enregistré en premier** sur l'élément.
 - La fonction est idempotente (elle sort si `data-user` a disparu) : les quatre évènements peuvent se déclencher à la suite sans dommage.
 
-Ne pas remettre l'adresse en dur « pour simplifier » : ça annule tout le dispositif. Pour la changer, modifier `data-user` et `data-domain` dans `index.html`. Le profil GitHub est public ; parmi les projets présentés, seuls `graines-de-genie-2000-fixes` et `autonewspaper` sont des dépôts publics.
+Ne pas remettre l'adresse en dur « pour simplifier » : ça annule tout le dispositif. Pour la changer, modifier `data-user` et `data-domain` dans `index.html`. Le profil GitHub est public ; parmi les projets présentés, seuls `graines-de-genie-2000-fixes`, `autonewspaper` et `kelloggs-tony2-restoration` sont des dépôts publics.
 
 Le dépôt est public et tout est poussé. Reste à activer GitHub Pages — voir [DEPLOY.md](DEPLOY.md).
 

@@ -23,8 +23,9 @@ Le thème suit la saison (printemps, été, automne, hiver) selon la date du vis
 | **Legend of Isulte** | RPG 2D en Java 25, moteur fait main au-dessus de Swing, cartes Tiled |
 | **EasyCRUD** | Bibliothèque Spring Boot : endpoints CRUD génériques, surchargeables |
 | **Graines de Génie** | Correctif qui rend un jeu éducatif de 2000 de nouveau jouable sous Windows 11 |
+| **Invasion au pays de Kellogg’s** | Restauration d’un jeu PC de 1999 offert dans des boîtes de céréales, jouable sous Windows 11 |
 
-Deux dépôts sont publics : [Graines de Génie](https://github.com/kaiminus123/graines-de-genie-2000-fixes) et [Autonewspaper](https://github.com/kaiminus123/autonewspaper). Les autres sont privés pour l'instant.
+Trois dépôts sont publics : [Graines de Génie](https://github.com/kaiminus123/graines-de-genie-2000-fixes), [Autonewspaper](https://github.com/kaiminus123/autonewspaper) et [Invasion au pays de Kellogg’s](https://github.com/kaiminus123/kelloggs-tony2-restoration). Les autres sont privés pour l'instant.
 
 ## Mise en ligne
 
