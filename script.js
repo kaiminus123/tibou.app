@@ -59,8 +59,12 @@ function openTabFromHash() {
   cards[index].scrollIntoView();
 }
 
-window.addEventListener("hashchange", openTabFromHash);
-openTabFromHash();
+function init() {
+  window.addEventListener("hashchange", openTabFromHash);
+  openTabFromHash();
+}
+
+init();
 
 const mailLink = document.querySelector("#mail-link");
 

@@ -464,7 +464,6 @@ h3 {
   font-weight: 700;
 }
 
-.app-card,
 .apps-section,
 .roadmap-section,
 .profile-section {
@@ -590,6 +589,7 @@ h3 {
   padding: clamp(24px, 4vw, 44px);
   border-radius: var(--radius);
   animation: app-card-in 180ms ease;
+  scroll-margin-top: 100px;
 }
 
 .app-card[hidden] {
@@ -885,6 +885,11 @@ a.project-repo::before {
   .app-stage,
   .app-card {
     min-height: 470px;
+  }
+
+  /* Le menu passe sur deux lignes : 135px de haut. */
+  .app-card {
+    scroll-margin-top: 156px;
   }
 
   .profile-avatar {
