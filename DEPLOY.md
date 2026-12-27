@@ -46,6 +46,8 @@ Trois balises de `index.html` contiennent l'adresse de publication :
 <meta property="og:image" content="https://kaiminus123.github.io/tibou.app/assets/digijava_main.png">
 ```
 
+Les pages de partage (`<projet>/index.html`) la contiennent aussi, dans `og:url` et `og:image`.
+
 À corriger **uniquement** si l'adresse change un jour (renommage du dépôt, ajout d'un domaine). Sinon l'aperçu des liens partagés casse et la page canonique déclarée devient fausse.
 
 L'image d'aperçu pointe volontairement sur le **PNG**, pas sur le WebP : tous les robots d'aperçu ne savent pas décoder le WebP, et ce fichier n'est chargé que par eux, jamais par les visiteurs.

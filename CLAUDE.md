@@ -16,6 +16,7 @@ Trois fichiers, aucune dépendance, aucun build, aucun framework :
 | `styles.css` | Toute la mise en forme, variables CSS dans `:root` |
 | `script.js` | Onglets accessibles + animation canvas de fond |
 | `assets/` | Visuels des projets et favicon |
+| `<projet>/index.html` | Pages de partage, une par projet — voir « Pages de partage » |
 | `.nojekyll` | Configuration GitHub Pages — voir [DEPLOY.md](DEPLOY.md) |
 | `tools/` | Outil de compression des images, hors site |
 
@@ -87,6 +88,14 @@ Implémentation du pattern ARIA « tabs » — à respecter si des projets sont 
 - Chaque onglet finit par un pictogramme de type, `<svg class="tab-kind tab-kind-X">` : `jeu` (manette, violet), `outil` (clé, orange) ou `web` (chevrons, bleu). Il suit le premier mot du `<small>` (« Jeu / RPG »), qui donne l'information aux lecteurs d'écran : le SVG reste en `aria-hidden`. Nouveau type = un `<symbol id="kind-X">` avant `.app-layout` et une couleur `.tab-kind-X`.
 - La bascule se fait par l'attribut `hidden` (masquage réel, retiré de l'arbre d'accessibilité), pas par `opacity`. L'apparition est animée par le keyframe `app-card-in`.
 - Navigation clavier gérée : flèches (avec bouclage), `Home`, `End`.
+
+## Pages de partage
+
+Les robots d'aperçu (Facebook, messageries) ignorent ce qui suit le `#` et n'exécutent pas le JavaScript : `…/#kelloggs` affiche donc toujours l'aperçu de l'accueil. Chaque projet a une page `<id>/index.html` qui porte ses propres balises `og:`, puis renvoie vers `../#<id>`. **C'est `…/tibou.app/<id>/` qu'il faut partager.**
+
+- Ajouter un projet = copier une de ces pages et adapter l'`id`, les textes, `og:url` et `og:image` (avec `og:image:width` et `og:image:height`, dimensions du **PNG**).
+- L'image fait au moins 600 × 315, sinon Facebook n'affiche qu'une vignette.
+- Pas de `<meta http-equiv="refresh">` : un robot pourrait le suivre et lire l'aperçu de l'accueil.
 
 ## Anatomie d'une fiche projet
 
@@ -217,6 +226,6 @@ Le dépôt est public et tout est poussé. Reste à activer GitHub Pages — voi
 
 **Adresse de publication : `https://kaiminus123.github.io/tibou.app/`.** Pas de domaine personnalisé, c'est un choix assumé : **ne jamais créer de fichier `CNAME`** à la racine, sa seule présence ferait rediriger cette adresse vers un domaine inexistant.
 
-Trois balises de `index.html` contiennent cette adresse en dur — `rel="canonical"`, `og:url`, `og:image`. À corriger uniquement si l'adresse change (renommage du dépôt), sinon l'aperçu des liens partagés casse.
+Trois balises de `index.html` contiennent cette adresse en dur — `rel="canonical"`, `og:url`, `og:image` — ainsi que `og:url` et `og:image` dans chaque page de partage. À corriger uniquement si l'adresse change (renommage du dépôt), sinon l'aperçu des liens partagés casse.
 
 Les images sont optimisées : **5 796 Ko de PNG → 779 Ko de WebP affichés** (–87 %). Les PNG restent dans le dépôt comme cibles des liens plein écran.
