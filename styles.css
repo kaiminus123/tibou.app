@@ -921,6 +921,27 @@ a.project-repo::before {
   color: var(--orange);
 }
 
+.detail-download {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 18px;
+  margin: 24px 0 0;
+}
+
+.detail-download .detail-note {
+  margin: 0;
+}
+
+.detail-download .detail-note a {
+  color: var(--accent);
+  text-decoration: underline;
+}
+
+.detail-questions > div {
+  scroll-margin-top: 84px;
+}
+
 .detail-figure {
   display: grid;
   gap: 10px;
@@ -1065,7 +1086,8 @@ a.project-repo::before {
 
   /* Le menu passe sur deux lignes : 135px de haut. */
   .app-card,
-  .detail-section {
+  .detail-section,
+  .detail-questions > div {
     scroll-margin-top: 156px;
   }
 

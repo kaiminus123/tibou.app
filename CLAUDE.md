@@ -105,6 +105,7 @@ Un projet qui mérite plus que sa fiche a une vraie page à la place de la simpl
 - La fiche y mène par `<a class="secondary-action project-more" href="<id>/">`, juste avant `.project-repo`.
 - Styles : préfixe `.detail-`, en fin de `styles.css`. Pas de `script.js` (il attend les onglets de l'accueil), donc ni canvas ni fêtes.
 - Le script de saison du `<head>` y est recopié : si les dates changent dans `index.html`, les changer aussi ici.
+- Le bouton de téléchargement de Countly pointe vers `releases/latest/download/Countly-setup.exe` du dépôt public `kaiminus123/countly-releases`, qui ne contient que les installateurs. **Il donne toujours la dernière version** : rien à changer ici à chaque sortie, sauf la taille affichée si elle bouge.
 - Les images y sont affichées en grand : `srcset` propose en plus un `<capture>_grand.webp`, à la taille du PNG (q82). `tools/compress-images.py` ne les génère pas.
 
 ## Anatomie d'une fiche projet
@@ -192,7 +193,7 @@ Sept projets réels sont présentés (les 4 apps placeholder d'origine ont été
 
 | Projet | Nature | Dépôt |
 | --- | --- | --- |
-| **Countly** | Comptes à rebours personnalisables posés sur le bureau Windows, en Rust, avec un catalogue partagé. Français, anglais et espagnol. **Windows seulement : le garder bien visible.** Ne pas détailler le fonctionnement interne. Pas encore en téléchargement | `kaiminus123/countly` — **privé, le restera** |
+| **Countly** | Comptes à rebours personnalisables posés sur le bureau Windows, en Rust, avec un catalogue partagé. Français, anglais et espagnol. **Windows seulement : le garder bien visible.** Ne pas détailler le fonctionnement interne. Téléchargement depuis sa page détaillée | `kaiminus123/countly` — **privé, le restera** |
 | **Autonewspaper** | Journal quotidien généré en Python à partir des flux RSS de la presse française, sans IA (réécrit le 22/12/2026, la première version utilisait l'API d'OpenAI) | `kaiminus123/autonewspaper` — **public**, lien « Voir le dépôt » sur la fiche |
 | **DigiJava** | Digimon World remasterisé, réécrit intégralement en Java 25 / LibGDX à partir des assets originaux. **Garder le crédit « sprites © Bandai, extraits par Romsstar »** sur la fiche : l'auteur des extractions le demande | `kaiminus123/Digimon-World---Java-Edition` — privé, ouverture prévue |
 | **Legend of Isulte** | RPG 2D réécrit en Java 25 (août 2026) : moteur fait main au-dessus de Swing, boucle unique à pas fixe, cartes Tiled, dialogues en JSON. Quelques bibliothèques (Jackson, SQLite, JLayer) : **ne plus écrire « aucune dépendance »**. Pas encore visibles en jeu : PNJ (aucun sur la carte actuelle) et sauvegardes (« Charger partie » désactivé) | `kaiminus123/Isulte` — privé |
