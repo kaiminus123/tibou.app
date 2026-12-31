@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Des comptes à rebours personnalisables, posés sur le bureau Windows : Nouvel An, sortie d’un jeu, fin d’un régime.">
+    <title>Countly — Tibou.app</title>
+    <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+    <link rel="canonical" href="https://kaiminus123.github.io/tibou.app/countly/">
+
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Tibou.app">
+    <meta property="og:title" content="Countly">
+    <meta property="og:description" content="Des comptes à rebours personnalisables, posés sur le bureau Windows : Nouvel An, sortie d’un jeu, fin d’un régime.">
+    <meta property="og:url" content="https://kaiminus123.github.io/tibou.app/countly/">
+    <meta property="og:image" content="https://kaiminus123.github.io/tibou.app/assets/countly_bureau.png">
+    <meta property="og:image:width" content="2400">
+    <meta property="og:image:height" content="1350">
+    <meta property="og:image:alt" content="Cinq comptes à rebours de styles différents posés sur un fond d’écran de montagnes au crépuscule.">
+    <meta property="og:locale" content="fr_FR">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;800&family=JetBrains+Mono:wght@400;700;800&display=swap">
+    <script>
+      // Même saison que l'accueil (bornes à garder identiques), sans les fêtes.
+      (() => {
+        const asked = new URLSearchParams(location.search).get("saison");
+        const now = new Date();
+        const day = (now.getMonth() + 1) * 100 + now.getDate();
+        const current = day < 320 || day >= 1221 ? "hiver" : day < 621 ? "printemps" : day < 922 ? "ete" : "automne";
+        document.documentElement.dataset.season = ["printemps", "ete", "automne", "hiver"].includes(asked) ? asked : current;
+      })();
+    </script>
+    <link rel="stylesheet" href="../styles.css">
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="../" aria-label="Tibou.app, accueil">
+        <span class="brand-mark">{}</span>
+        <span>Tibou<span class="brand-dot">.</span>app</span>
+      </a>
+
+      <nav class="main-nav" aria-label="Sections">
+        <a href="#utilisation">Utilisation</a>
+        <a href="#style">Style</a>
+        <a href="#catalogue">Catalogue</a>
+        <a href="#questions">Questions</a>
+      </nav>
+    </header>
+
+    <main class="detail">
+      <section class="detail-hero" aria-labelledby="detail-title">
+        <p class="eyebrow">Outil / Bureau</p>
+        <h1 id="detail-title">Countly</h1>
+        <p class="hero-copy">
+          Des comptes à rebours posés sur le bureau. Le Nouvel An, la sortie d’un jeu, la fin d’un régime&nbsp;: l’échéance reste sous les yeux, sans rien ouvrir.
+        </p>
+        <p class="detail-notice">
+          <strong>Windows seulement pour le moment.</strong> Testé sous Windows&nbsp;11, pas encore en téléchargement.
+        </p>
+        <figure class="detail-figure">
+          <a href="../assets/countly_bureau.png" target="_blank" rel="noopener">
+            <img src="../assets/countly_bureau.webp" srcset="../assets/countly_bureau.webp 1138w, ../assets/countly_bureau_grand.webp 2400w" sizes="(max-width: 1212px) calc(100vw - 32px), 1180px" width="1138" height="640" alt="Cinq timers posés sur un fond d’écran de montagnes au crépuscule : le Nouvel An en blocs sur un dégradé violet, les vacances d’été en blanc sans fond, un concert en chiffres de réveil rouges, la fin du régime en écriture manuscrite et la sortie d’un jeu en pixels verts.">
+          </a>
+          <figcaption>Cinq timers, cinq styles — mise en scène sur un fond dessiné</figcaption>
+        </figure>
+      </section>
+
+      <section class="detail-section" id="utilisation" aria-labelledby="use-title">
+        <h2 id="use-title">De la date au bureau</h2>
+        <ol class="detail-steps">
+          <li>
+            <h3>Choisir l’évènement</h3>
+            <p>Un nom, une date, une heure. Un anniversaire ou le Nouvel An peut revenir tout seul chaque année.</p>
+          </li>
+          <li>
+            <h3>Régler l’affichage</h3>
+            <p>Un style, une police, un fond. L’aperçu change en même temps, sur fond clair et sur fond sombre.</p>
+          </li>
+          <li>
+            <h3>Poser et verrouiller</h3>
+            <p>Le timer se glisse où l’on veut. Une fois verrouillé, il ne bouge plus et les clics passent au travers.</p>
+          </li>
+        </ol>
+        <figure class="detail-figure">
+          <a href="../assets/countly_gestionnaire.png" target="_blank" rel="noopener">
+            <img src="../assets/countly_gestionnaire.webp" srcset="../assets/countly_gestionnaire.webp 994w, ../assets/countly_gestionnaire_grand.webp 2360w" sizes="(max-width: 1012px) calc(100vw - 32px), 980px" width="994" height="640" loading="lazy" alt="Le gestionnaire de Countly : la liste des timers à gauche, l’aperçu du timer « Nouvel an » en haut, et dessous les réglages de l’évènement, du décompte, de l’apparence et du fond.">
+          </a>
+          <figcaption>Le gestionnaire — il se ferme, les timers restent</figcaption>
+        </figure>
+      </section>
+
+      <section class="detail-section" id="style" aria-labelledby="style-title">
+        <h2 id="style-title">Chaque timer a son allure</h2>
+        <p class="detail-lead">
+          Six ambiances servent de point de départ. Ensuite tout se règle&nbsp;: police, couleurs, dégradé, image de fond, opacité, arrondi et taille.
+        </p>
+        <figure class="detail-figure">
+          <a href="../assets/countly_ambiances.png" target="_blank" rel="noopener">
+            <img src="../assets/countly_ambiances.webp" srcset="../assets/countly_ambiances.webp 1200w, ../assets/countly_ambiances_grand.webp 2250w" sizes="(max-width: 1212px) calc(100vw - 32px), 1180px" width="1200" height="512" loading="lazy" alt="Les six ambiances de Countly : Minuit en dégradé violet, Réveil en chiffres rouges sur noir, Affiche en rouge vif, Carnet en jaune manuscrit, Arcade en pixels verts et Discret, en blanc sans fond.">
+          </a>
+          <figcaption>Les six ambiances fournies</figcaption>
+        </figure>
+
+        <h3>Quatre façons de compter</h3>
+        <dl class="detail-formats">
+          <div>
+            <dt>Blocs</dt>
+            <dd>08 heures 26 minutes 54 secondes</dd>
+          </div>
+          <div>
+            <dt>Ligne</dt>
+            <dd>23 j 04:56:54</dd>
+          </div>
+          <div>
+            <dt>Phrase</dt>
+            <dd>Encore 45 jours et 4 heures</dd>
+          </div>
+          <div>
+            <dt>J-x</dt>
+            <dd>J-77</dd>
+          </div>
+        </dl>
+        <p class="detail-lead">
+          Les unités se choisissent une par une, des années aux secondes. Le jour venu, le timer affiche un message ou se met à compter le temps écoulé.
+        </p>
+      </section>
+
+      <section class="detail-section" id="catalogue" aria-labelledby="catalogue-title">
+        <h2 id="catalogue-title">Un catalogue à plusieurs</h2>
+        <p class="detail-lead">
+          Inutile de refaire le timer d’une sortie attendue si quelqu’un l’a déjà partagé. On le cherche, on l’ajoute, il est sur le bureau. Les timers les plus ajoutés passent en premier.
+        </p>
+        <figure class="detail-figure">
+          <a href="../assets/countly_catalogue.png" target="_blank" rel="noopener">
+            <img src="../assets/countly_catalogue.webp" srcset="../assets/countly_catalogue.webp 1180w, ../assets/countly_catalogue_grand.webp 2360w" sizes="(max-width: 1212px) calc(100vw - 32px), 1180px" width="1180" height="640" loading="lazy" alt="Le catalogue de Countly : six timers en vignettes, chacun avec son nom, le pseudo de son auteur, son nombre d’ajouts et les boutons Ajouter et Signaler, sous un champ de recherche.">
+          </a>
+          <figcaption>Le catalogue — rempli ici avec des exemples</figcaption>
+        </figure>
+        <p class="detail-lead">
+          Pour partager le sien, un pseudo suffit, sans compte à créer. Un contrôle humain écarte les robots, chacun peut signaler un timer déplacé, et l’auteur peut retirer le sien.
+        </p>
+      </section>
+
+      <section class="detail-section" aria-labelledby="light-title">
+        <h2 id="light-title">Fait pour se faire oublier</h2>
+        <p class="detail-lead">
+          Un compte à rebours reste affiché toute la journée&nbsp;: il ne doit rien coûter. Ma première version, avec Electron, était confortable à écrire mais bien trop gourmande. Je l’ai donc réécrite en Rust.
+        </p>
+        <dl class="project-specs">
+          <div>
+            <dt>Avant</dt>
+            <dd>129&nbsp;Mo</dd>
+          </div>
+          <div>
+            <dt>Maintenant</dt>
+            <dd>Environ 10&nbsp;Mo</dd>
+          </div>
+          <div>
+            <dt>Installateur</dt>
+            <dd>1,5&nbsp;Mo</dd>
+          </div>
+        </dl>
+        <p class="detail-note">Mémoire mesurée sur mon PC avec trois timers affichés, gestionnaire fermé.</p>
+      </section>
+
+      <section class="detail-section" id="questions" aria-labelledby="questions-title">
+        <h2 id="questions-title">Questions</h2>
+        <dl class="detail-questions">
+          <div>
+            <dt>Et sur Mac ou Linux&nbsp;?</dt>
+            <dd>Pas pour le moment. L’affichage s’appuie directement sur Windows, c’est ce qui le rend si léger. La suite dépendra de la demande.</dd>
+          </div>
+          <div>
+            <dt>Quand pourra-t-on l’essayer&nbsp;?</dt>
+            <dd>L’application fonctionne déjà, mais je n’ai pas encore fixé de date. Le téléchargement sera annoncé ici.</dd>
+          </div>
+          <div>
+            <dt>Mes timers sont-ils envoyés quelque part&nbsp;?</dt>
+            <dd>Non, ils restent sur le PC. Seuls partent ceux que l’on choisit de partager, avec leur nom, leur date, leur message, leur style et le pseudo. L’image de fond, elle, n’est jamais envoyée.</dd>
+          </div>
+        </dl>
+        <a class="secondary-action" href="../#projets">Voir les autres projets</a>
+      </section>
+    </main>
+  </body>
+</html>

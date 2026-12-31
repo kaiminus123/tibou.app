@@ -239,7 +239,8 @@ a {
 .app-menu,
 .app-card,
 .timeline article,
-.profile-section {
+.profile-section,
+.detail-steps li {
   border: 1px solid var(--line);
   background: var(--panel);
   box-shadow: var(--shadow);
@@ -797,6 +798,17 @@ a.project-repo::before {
   background: var(--green);
 }
 
+.project-more {
+  align-self: start;
+}
+
+.secondary-action:hover,
+.secondary-action:focus-visible {
+  border-color: var(--accent);
+  color: var(--accent);
+  outline: none;
+}
+
 .timeline {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -859,6 +871,169 @@ a.project-repo::before {
   font-size: 18px;
 }
 
+/* Pages détaillées : <projet>/index.html, quand un projet mérite plus que sa fiche. */
+.detail {
+  padding-bottom: 88px;
+}
+
+.detail-hero {
+  padding: 56px 0 40px;
+}
+
+.detail-section {
+  padding: 56px 0;
+  scroll-margin-top: 84px;
+}
+
+.detail-section h2 {
+  max-width: 900px;
+  font-size: clamp(30px, 4.4vw, 52px);
+}
+
+.detail-section h3 {
+  font-size: 22px;
+}
+
+.detail-section > h3 {
+  margin-top: 48px;
+}
+
+.detail-lead {
+  max-width: 680px;
+  margin: 20px 0 0;
+  color: var(--muted);
+  font-size: 18px;
+  line-height: 1.6;
+}
+
+.detail-notice {
+  width: fit-content;
+  max-width: 100%;
+  margin: 28px 0 0;
+  padding: 12px 16px;
+  border: 1px solid color-mix(in srgb, var(--orange) 55%, transparent);
+  border-radius: var(--radius);
+  background: color-mix(in srgb, var(--orange) 12%, transparent);
+  line-height: 1.5;
+}
+
+.detail-notice strong {
+  color: var(--orange);
+}
+
+.detail-figure {
+  display: grid;
+  gap: 10px;
+  width: fit-content;
+  max-width: 100%;
+  margin: 36px 0 0;
+}
+
+.detail-figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+
+#utilisation .detail-figure {
+  max-width: 980px;
+}
+
+.detail-figure a:hover img,
+.detail-figure a:focus-visible img {
+  border-color: var(--accent);
+}
+
+.detail-figure figcaption,
+.detail-note {
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+.detail-steps {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin: 32px 0 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: step;
+}
+
+.detail-steps li {
+  padding: 24px;
+  border-radius: var(--radius);
+  counter-increment: step;
+}
+
+.detail-steps li::before {
+  color: var(--accent-alt);
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 800;
+  content: counter(step);
+}
+
+.detail-steps h3 {
+  margin-top: 14px;
+}
+
+.detail-steps p {
+  margin: 12px 0 0;
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+.detail-formats {
+  max-width: 680px;
+  margin: 20px 0 0;
+}
+
+.detail-formats > div {
+  display: grid;
+  grid-template-columns: 110px minmax(0, 1fr);
+  gap: 16px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.detail-formats dt {
+  font-weight: 800;
+}
+
+.detail-formats dd {
+  margin: 0;
+  color: var(--accent);
+  font-family: var(--font-mono);
+}
+
+.detail .project-specs {
+  margin-top: 32px;
+}
+
+.detail-questions {
+  display: grid;
+  gap: 28px;
+  max-width: 680px;
+  margin: 32px 0 36px;
+}
+
+.detail-questions dt {
+  font-size: 19px;
+  font-weight: 800;
+}
+
+.detail-questions dd {
+  margin: 8px 0 0;
+  color: var(--muted);
+  font-size: 18px;
+  line-height: 1.6;
+}
+
 @media (max-width: 880px) {
   .site-header {
     align-items: stretch;
@@ -873,7 +1048,8 @@ a.project-repo::before {
   .hero,
   .app-layout,
   .timeline,
-  .profile-section {
+  .profile-section,
+  .detail-steps {
     grid-template-columns: 1fr;
   }
 
@@ -888,7 +1064,8 @@ a.project-repo::before {
   }
 
   /* Le menu passe sur deux lignes : 135px de haut. */
-  .app-card {
+  .app-card,
+  .detail-section {
     scroll-margin-top: 156px;
   }
 

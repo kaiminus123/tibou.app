@@ -17,6 +17,7 @@ Trois fichiers, aucune dépendance, aucun build, aucun framework :
 | `script.js` | Onglets accessibles + animation canvas de fond |
 | `assets/` | Visuels des projets et favicon |
 | `<projet>/index.html` | Pages de partage, une par projet — voir « Pages de partage » |
+| `countly/index.html` | Page détaillée de Countly — voir « Pages détaillées » |
 | `.nojekyll` | Configuration GitHub Pages — voir [DEPLOY.md](DEPLOY.md) |
 | `tools/` | Outil de compression des images, hors site |
 
@@ -96,6 +97,15 @@ Les robots d'aperçu (Facebook, messageries) ignorent ce qui suit le `#` et n'ex
 - Ajouter un projet = copier une de ces pages et adapter l'`id`, les textes, `og:url` et `og:image` (avec `og:image:width` et `og:image:height`, dimensions du **PNG**).
 - L'image fait au moins 600 × 315, sinon Facebook n'affiche qu'une vignette.
 - Pas de `<meta http-equiv="refresh">` : un robot pourrait le suivre et lire l'aperçu de l'accueil.
+
+## Pages détaillées
+
+Un projet qui mérite plus que sa fiche a une vraie page à la place de la simple redirection : `countly/index.html`. Elle garde le rôle de page de partage (ses propres `og:`) mais **ne renvoie pas** vers la fiche.
+
+- La fiche y mène par `<a class="secondary-action project-more" href="<id>/">`, juste avant `.project-repo`.
+- Styles : préfixe `.detail-`, en fin de `styles.css`. Pas de `script.js` (il attend les onglets de l'accueil), donc ni canvas ni fêtes.
+- Le script de saison du `<head>` y est recopié : si les dates changent dans `index.html`, les changer aussi ici.
+- Les images y sont affichées en grand : `srcset` propose en plus un `<capture>_grand.webp`, à la taille du PNG (q82). `tools/compress-images.py` ne les génère pas.
 
 ## Anatomie d'une fiche projet
 
@@ -178,10 +188,11 @@ Pour les **visuels provisoires** (SVG dessinés à la main) : format 1280 × 540
 
 ## État actuel
 
-Six projets réels sont présentés (les 4 apps placeholder d'origine ont été supprimées) :
+Sept projets réels sont présentés (les 4 apps placeholder d'origine ont été supprimées) :
 
 | Projet | Nature | Dépôt |
 | --- | --- | --- |
+| **Countly** | Comptes à rebours personnalisables posés sur le bureau Windows, en Rust, avec un catalogue partagé. **Windows seulement : le garder bien visible.** Ne pas détailler le fonctionnement interne. Pas encore en téléchargement | `kaiminus123/countly` — **privé, le restera** |
 | **Autonewspaper** | Journal quotidien généré en Python à partir des flux RSS de la presse française, sans IA (réécrit le 22/12/2026, la première version utilisait l'API d'OpenAI) | `kaiminus123/autonewspaper` — **public**, lien « Voir le dépôt » sur la fiche |
 | **DigiJava** | Digimon World remasterisé, réécrit intégralement en Java 25 / LibGDX à partir des assets originaux. **Garder le crédit « sprites © Bandai, extraits par Romsstar »** sur la fiche : l'auteur des extractions le demande | `kaiminus123/Digimon-World---Java-Edition` — privé, ouverture prévue |
 | **Legend of Isulte** | RPG 2D réécrit en Java 25 (août 2026) : moteur fait main au-dessus de Swing, boucle unique à pas fixe, cartes Tiled, dialogues en JSON. Quelques bibliothèques (Jackson, SQLite, JLayer) : **ne plus écrire « aucune dépendance »**. Pas encore visibles en jeu : PNJ (aucun sur la carte actuelle) et sauvegardes (« Charger partie » désactivé) | `kaiminus123/Isulte` — privé |
@@ -195,6 +206,7 @@ Le contenu de la fiche EasyCRUD reprend l'API réelle visible sur les captures :
 
 Côté visuels, les deux projets ont de vraies captures :
 
+- **Countly** : `countly_bureau.png` (mise en scène : timers rendus par l'app, fond dessiné), `countly_gestionnaire.png`, `countly_catalogue.png` et `countly_ambiances.png` (page détaillée). Timers, pseudos et nombres d'ajouts sont des **exemples** : garder la mention dans la légende du catalogue.
 - **DigiJava** : `digijava_main.png` (moteur de jeu, personnage derrière la maison ; sert aussi d'`og:image`), `digijava_editor.png` (éditeur, découpe) et `digijava_placement.png` (éditeur, placement). D'autres suivront, dont la modélisation des Digimon.
 - **Legend of Isulte** : `isulte_menu.png` (écran-titre), `isulte_main.png` (village de Firma, potager et ferme) et `isulte_entree.png` (entrée sud du village), rendus 1280 × 720 du moteur réécrit.
 - **Graines de Génie** : `gdg_jardin.png` (le jardin) et `gdg_joueur.png` (écran du joueur), captures 800 × 600 du jeu corrigé.

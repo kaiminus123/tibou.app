@@ -30,8 +30,8 @@ GitHub republie automatiquement. Rien d'autre à faire.
 
 ## Vérifier après publication
 
-- Les six onglets projets basculent, au clic et aux flèches du clavier
-- Les quinze captures s'affichent, et le clic ouvre le PNG pleine taille
+- Les sept onglets projets basculent, au clic et aux flèches du clavier
+- Les dix-huit captures s'affichent, et le clic ouvre le PNG pleine taille
 - L'enveloppe ouvre bien le client mail
 - Le favicon apparaît dans l'onglet
 - L'aperçu du lien en partageant l'URL sur une messagerie

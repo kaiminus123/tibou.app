@@ -11,7 +11,7 @@
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Tibou.app">
     <meta property="og:title" content="Tibou.app">
-    <meta property="og:description" content="Vitrine des projets de Tibou : Autonewspaper, DigiJava, Legend of Isulte, EasyCRUD, Graines de Génie et Invasion au pays de Kellogg’s.">
+    <meta property="og:description" content="Vitrine des projets de Tibou : Countly, Autonewspaper, DigiJava, Legend of Isulte, EasyCRUD, Graines de Génie et Invasion au pays de Kellogg’s.">
     <meta property="og:url" content="https://kaiminus123.github.io/tibou.app/">
     <meta property="og:image" content="https://kaiminus123.github.io/tibou.app/assets/digijava_main.png">
     <meta property="og:image:alt" content="Le moteur de DigiJava affichant une zone de village en vue isométrique.">
@@ -110,8 +110,16 @@
 
         <div class="app-layout">
           <div class="app-menu" role="tablist" aria-orientation="vertical" aria-label="Liste des projets">
-            <button class="app-tab is-active" type="button" role="tab" id="tab-autonewspaper" aria-controls="autonewspaper" aria-selected="true">
+            <button class="app-tab is-active" type="button" role="tab" id="tab-countly" aria-controls="countly" aria-selected="true">
               <span class="tab-icon">01</span>
+              <span>
+                <strong>Countly</strong>
+                <small>Outil / Bureau</small>
+              </span>
+              <svg class="tab-kind tab-kind-outil" viewBox="0 0 24 24" aria-hidden="true"><use href="#kind-outil"></use></svg>
+            </button>
+            <button class="app-tab" type="button" role="tab" id="tab-autonewspaper" aria-controls="autonewspaper" aria-selected="false" tabindex="-1">
+              <span class="tab-icon">02</span>
               <span>
                 <strong>Autonewspaper</strong>
                 <small>Outil / Presse</small>
@@ -119,7 +127,7 @@
               <svg class="tab-kind tab-kind-outil" viewBox="0 0 24 24" aria-hidden="true"><use href="#kind-outil"></use></svg>
             </button>
             <button class="app-tab" type="button" role="tab" id="tab-digijava" aria-controls="digijava" aria-selected="false" tabindex="-1">
-              <span class="tab-icon">02</span>
+              <span class="tab-icon">03</span>
               <span>
                 <strong>DigiJava</strong>
                 <small>Jeu / Remaster</small>
@@ -127,7 +135,7 @@
               <svg class="tab-kind tab-kind-jeu" viewBox="0 0 24 24" aria-hidden="true"><use href="#kind-jeu"></use></svg>
             </button>
             <button class="app-tab" type="button" role="tab" id="tab-isulte" aria-controls="isulte" aria-selected="false" tabindex="-1">
-              <span class="tab-icon">03</span>
+              <span class="tab-icon">04</span>
               <span>
                 <strong>Legend of Isulte</strong>
                 <small>Jeu / RPG</small>
@@ -135,7 +143,7 @@
               <svg class="tab-kind tab-kind-jeu" viewBox="0 0 24 24" aria-hidden="true"><use href="#kind-jeu"></use></svg>
             </button>
             <button class="app-tab" type="button" role="tab" id="tab-easycrud" aria-controls="easycrud" aria-selected="false" tabindex="-1">
-              <span class="tab-icon">04</span>
+              <span class="tab-icon">05</span>
               <span>
                 <strong>EasyCRUD</strong>
                 <small>Web / Bibliothèque</small>
@@ -143,7 +151,7 @@
               <svg class="tab-kind tab-kind-web" viewBox="0 0 24 24" aria-hidden="true"><use href="#kind-web"></use></svg>
             </button>
             <button class="app-tab" type="button" role="tab" id="tab-grainesdegenie" aria-controls="grainesdegenie" aria-selected="false" tabindex="-1">
-              <span class="tab-icon">05</span>
+              <span class="tab-icon">06</span>
               <span>
                 <strong>Graines de Génie</strong>
                 <small>Jeu / Préservation</small>
@@ -151,7 +159,7 @@
               <svg class="tab-kind tab-kind-jeu" viewBox="0 0 24 24" aria-hidden="true"><use href="#kind-jeu"></use></svg>
             </button>
             <button class="app-tab" type="button" role="tab" id="tab-kelloggs" aria-controls="kelloggs" aria-selected="false" tabindex="-1">
-              <span class="tab-icon">06</span>
+              <span class="tab-icon">07</span>
               <span>
                 <strong>Pays de Kellogg’s</strong>
                 <small>Jeu / Préservation</small>
@@ -161,7 +169,54 @@
           </div>
 
           <div class="app-stage">
-            <article class="app-card" id="autonewspaper" role="tabpanel" aria-labelledby="tab-autonewspaper" tabindex="0">
+            <article class="app-card" id="countly" role="tabpanel" aria-labelledby="tab-countly" tabindex="0">
+              <div class="project-gallery" role="group" aria-label="Captures de Countly, faites défiler horizontalement" tabindex="0">
+                <figure>
+                  <a href="assets/countly_bureau.png" target="_blank" rel="noopener">
+                    <img src="assets/countly_bureau.webp" width="1138" height="640" loading="lazy" alt="Cinq timers de Countly posés sur un fond d’écran de montagnes au crépuscule : le Nouvel An en blocs sur un dégradé violet, les vacances d’été en blanc sans fond, un concert en chiffres de réveil rouges, la fin du régime en écriture manuscrite et la sortie d’un jeu en pixels verts.">
+                  </a>
+                  <figcaption>Cinq timers, cinq styles — mise en scène sur un fond dessiné</figcaption>
+                </figure>
+                <figure>
+                  <a href="assets/countly_gestionnaire.png" target="_blank" rel="noopener">
+                    <img src="assets/countly_gestionnaire.webp" width="994" height="640" loading="lazy" alt="Le gestionnaire de Countly : la liste des timers à gauche, l’aperçu du timer « Nouvel an » en haut, et dessous les réglages de l’évènement, du décompte, de l’apparence et du fond.">
+                  </a>
+                  <figcaption>Le gestionnaire — l’aperçu suit chaque réglage</figcaption>
+                </figure>
+                <figure>
+                  <a href="assets/countly_catalogue.png" target="_blank" rel="noopener">
+                    <img src="assets/countly_catalogue.webp" width="1180" height="640" loading="lazy" alt="Le catalogue de Countly : six timers en vignettes, chacun avec son nom, le pseudo de son auteur, son nombre d’ajouts et les boutons Ajouter et Signaler, sous un champ de recherche.">
+                  </a>
+                  <figcaption>Le catalogue partagé — rempli ici avec des exemples</figcaption>
+                </figure>
+              </div>
+              <div class="app-card-header">
+                <span class="app-kicker">Outil · Bureau</span>
+                <span class="app-state">Fonctionnel</span>
+              </div>
+              <h3>Countly</h3>
+              <p>
+                Des comptes à rebours posés directement sur le bureau&nbsp;: le Nouvel An, la sortie d’un jeu, la fin d’un régime. On en affiche autant qu’on veut, chacun avec sa police, son fond et sa façon de compter, puis on verrouille leur position pour que les clics passent au travers. Ma première version prenait près de 130&nbsp;Mo de mémoire pour trois timers. Je l’ai réécrite en Rust, et elle se contente maintenant d’une dizaine. Un catalogue commun permet aussi de partager ses timers et d’ajouter ceux des autres.
+              </p>
+              <dl class="project-specs">
+                <div>
+                  <dt>Langage</dt>
+                  <dd>Rust</dd>
+                </div>
+                <div>
+                  <dt>Système</dt>
+                  <dd>Windows seulement</dd>
+                </div>
+                <div>
+                  <dt>Mémoire</dt>
+                  <dd>Environ 10&nbsp;Mo</dd>
+                </div>
+              </dl>
+              <a class="secondary-action project-more" href="countly/">Découvrir Countly en détail</a>
+              <p class="project-repo">Dépôt privé — pas encore en téléchargement.</p>
+            </article>
+
+            <article class="app-card" id="autonewspaper" role="tabpanel" aria-labelledby="tab-autonewspaper" tabindex="0" hidden>
               <div class="project-gallery" role="group" aria-label="Captures d’Autonewspaper, faites défiler horizontalement" tabindex="0">
                 <figure>
                   <a href="assets/autonewspaper_une.png" target="_blank" rel="noopener">
