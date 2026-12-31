@@ -945,8 +945,8 @@ a.project-repo::before {
 .detail-figure {
   display: grid;
   gap: 10px;
-  width: fit-content;
-  max-width: 100%;
+  /* Pas de fit-content : la hauteur des images serait inconnue avant leur chargement, et les ancres tomberaient à côté. */
+  width: 100%;
   margin: 36px 0 0;
 }
 
