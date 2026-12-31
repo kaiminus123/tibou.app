@@ -57,7 +57,7 @@
           Des comptes à rebours posés sur le bureau. Le Nouvel An, la sortie d’un jeu, la fin d’un régime&nbsp;: l’échéance reste sous les yeux, sans rien ouvrir.
         </p>
         <p class="detail-notice">
-          <strong>Windows seulement pour le moment.</strong> Testé sous Windows&nbsp;11, pas encore en téléchargement.
+          <strong>Windows seulement pour le moment.</strong> Testé sous Windows&nbsp;11, en français, anglais et espagnol. Pas encore en téléchargement.
         </p>
         <figure class="detail-figure">
           <a href="../assets/countly_bureau.png" target="_blank" rel="noopener">
@@ -80,12 +80,12 @@
           </li>
           <li>
             <h3>Poser et verrouiller</h3>
-            <p>Le timer se glisse où l’on veut. Une fois verrouillé, il ne bouge plus et les clics passent au travers.</p>
+            <p>Le timer se glisse où l’on veut. Une fois verrouillé, il ne bouge plus et les clics passent au travers. Au prochain démarrage du PC, il revient tout seul.</p>
           </li>
         </ol>
         <figure class="detail-figure">
           <a href="../assets/countly_gestionnaire.png" target="_blank" rel="noopener">
-            <img src="../assets/countly_gestionnaire.webp" srcset="../assets/countly_gestionnaire.webp 994w, ../assets/countly_gestionnaire_grand.webp 2360w" sizes="(max-width: 1012px) calc(100vw - 32px), 980px" width="994" height="640" loading="lazy" alt="Le gestionnaire de Countly : la liste des timers à gauche, l’aperçu du timer « Nouvel an » en haut, et dessous les réglages de l’évènement, du décompte, de l’apparence et du fond.">
+            <img src="../assets/countly_gestionnaire.webp" srcset="../assets/countly_gestionnaire.webp 994w, ../assets/countly_gestionnaire_grand.webp 2360w" sizes="(max-width: 1012px) calc(100vw - 32px), 980px" width="994" height="640" loading="lazy" alt="Le gestionnaire de Countly : à gauche la liste des timers, le choix de la langue et le lancement au démarrage, l’aperçu du timer « Nouvel an » en haut, et dessous les réglages de l’évènement, du décompte, de l’apparence et du fond.">
           </a>
           <figcaption>Le gestionnaire — il se ferme, les timers restent</figcaption>
         </figure>
@@ -125,6 +125,25 @@
         <p class="detail-lead">
           Les unités se choisissent une par une, des années aux secondes. Le jour venu, le timer affiche un message ou se met à compter le temps écoulé.
         </p>
+
+        <h3>En trois langues</h3>
+        <dl class="detail-formats">
+          <div>
+            <dt>Français</dt>
+            <dd>Encore 45 jours et 4 heures</dd>
+          </div>
+          <div>
+            <dt>Anglais</dt>
+            <dd lang="en">45 days and 4 hours left</dd>
+          </div>
+          <div>
+            <dt>Espagnol</dt>
+            <dd lang="es">Faltan 45 días y 4 horas</dd>
+          </div>
+        </dl>
+        <p class="detail-lead">
+          Countly prend la langue de Windows, et on peut en choisir une autre à tout moment. Un timer ajouté depuis le catalogue compte dans la langue de celui qui le regarde.
+        </p>
       </section>
 
       <section class="detail-section" id="catalogue" aria-labelledby="catalogue-title">
@@ -134,12 +153,15 @@
         </p>
         <figure class="detail-figure">
           <a href="../assets/countly_catalogue.png" target="_blank" rel="noopener">
-            <img src="../assets/countly_catalogue.webp" srcset="../assets/countly_catalogue.webp 1180w, ../assets/countly_catalogue_grand.webp 2360w" sizes="(max-width: 1212px) calc(100vw - 32px), 1180px" width="1180" height="640" loading="lazy" alt="Le catalogue de Countly : six timers en vignettes, chacun avec son nom, le pseudo de son auteur, son nombre d’ajouts et les boutons Ajouter et Signaler, sous un champ de recherche.">
+            <img src="../assets/countly_catalogue.webp" srcset="../assets/countly_catalogue.webp 1180w, ../assets/countly_catalogue_grand.webp 2360w" sizes="(max-width: 1212px) calc(100vw - 32px), 1180px" width="1180" height="640" loading="lazy" alt="Le catalogue de Countly : six timers en vignettes, dont un sur une image de plage, chacun avec son nom, le pseudo de son auteur, son nombre d’ajouts et les boutons Ajouter et Signaler, sous un champ de recherche.">
           </a>
           <figcaption>Le catalogue — rempli ici avec des exemples</figcaption>
         </figure>
         <p class="detail-lead">
           Pour partager le sien, un pseudo suffit, sans compte à créer. Un contrôle humain écarte les robots, chacun peut signaler un timer déplacé, et l’auteur peut retirer le sien.
+        </p>
+        <p class="detail-lead">
+          L’image de fond peut partir avec le timer. Elle est recadrée à sa taille, allégée sans que cela se voie, et apparaît aux autres une fois vérifiée.
         </p>
       </section>
 
@@ -147,6 +169,9 @@
         <h2 id="light-title">Fait pour se faire oublier</h2>
         <p class="detail-lead">
           Un compte à rebours reste affiché toute la journée&nbsp;: il ne doit rien coûter. Ma première version, avec Electron, était confortable à écrire mais bien trop gourmande. Je l’ai donc réécrite en Rust.
+        </p>
+        <p class="detail-lead">
+          Countly se lance avec Windows&nbsp;: seuls les timers apparaissent, sans ouvrir de fenêtre. Une case suffit pour s’en passer.
         </p>
         <dl class="project-specs">
           <div>
@@ -178,7 +203,7 @@
           </div>
           <div>
             <dt>Mes timers sont-ils envoyés quelque part&nbsp;?</dt>
-            <dd>Non, ils restent sur le PC. Seuls partent ceux que l’on choisit de partager, avec leur nom, leur date, leur message, leur style et le pseudo. L’image de fond, elle, n’est jamais envoyée.</dd>
+            <dd>Non, ils restent sur le PC. Seuls partent ceux que l’on choisit de partager, avec leur nom, leur date, leur message, leur style et le pseudo. L’image de fond n’est envoyée que si on laisse la case cochée, et seulement la partie visible sur le timer.</dd>
           </div>
         </dl>
         <a class="secondary-action" href="../#projets">Voir les autres projets</a>

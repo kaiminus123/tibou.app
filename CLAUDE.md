@@ -192,7 +192,7 @@ Sept projets réels sont présentés (les 4 apps placeholder d'origine ont été
 
 | Projet | Nature | Dépôt |
 | --- | --- | --- |
-| **Countly** | Comptes à rebours personnalisables posés sur le bureau Windows, en Rust, avec un catalogue partagé. **Windows seulement : le garder bien visible.** Ne pas détailler le fonctionnement interne. Pas encore en téléchargement | `kaiminus123/countly` — **privé, le restera** |
+| **Countly** | Comptes à rebours personnalisables posés sur le bureau Windows, en Rust, avec un catalogue partagé. Français, anglais et espagnol. **Windows seulement : le garder bien visible.** Ne pas détailler le fonctionnement interne. Pas encore en téléchargement | `kaiminus123/countly` — **privé, le restera** |
 | **Autonewspaper** | Journal quotidien généré en Python à partir des flux RSS de la presse française, sans IA (réécrit le 22/12/2026, la première version utilisait l'API d'OpenAI) | `kaiminus123/autonewspaper` — **public**, lien « Voir le dépôt » sur la fiche |
 | **DigiJava** | Digimon World remasterisé, réécrit intégralement en Java 25 / LibGDX à partir des assets originaux. **Garder le crédit « sprites © Bandai, extraits par Romsstar »** sur la fiche : l'auteur des extractions le demande | `kaiminus123/Digimon-World---Java-Edition` — privé, ouverture prévue |
 | **Legend of Isulte** | RPG 2D réécrit en Java 25 (août 2026) : moteur fait main au-dessus de Swing, boucle unique à pas fixe, cartes Tiled, dialogues en JSON. Quelques bibliothèques (Jackson, SQLite, JLayer) : **ne plus écrire « aucune dépendance »**. Pas encore visibles en jeu : PNJ (aucun sur la carte actuelle) et sauvegardes (« Charger partie » désactivé) | `kaiminus123/Isulte` — privé |
@@ -206,7 +206,7 @@ Le contenu de la fiche EasyCRUD reprend l'API réelle visible sur les captures :
 
 Côté visuels, les deux projets ont de vraies captures :
 
-- **Countly** : `countly_bureau.png` (mise en scène : timers rendus par l'app, fond dessiné), `countly_gestionnaire.png`, `countly_catalogue.png` et `countly_ambiances.png` (page détaillée). Timers, pseudos et nombres d'ajouts sont des **exemples** : garder la mention dans la légende du catalogue.
+- **Countly** : `countly_bureau.png` (mise en scène : timers rendus par l'app, fond dessiné), `countly_gestionnaire.png`, `countly_catalogue.png` (l'image de plage est dessinée par script) et `countly_ambiances.png` (page détaillée). Timers, pseudos et nombres d'ajouts sont des **exemples** : garder la mention dans la légende du catalogue.
 - **DigiJava** : `digijava_main.png` (moteur de jeu, personnage derrière la maison ; sert aussi d'`og:image`), `digijava_editor.png` (éditeur, découpe) et `digijava_placement.png` (éditeur, placement). D'autres suivront, dont la modélisation des Digimon.
 - **Legend of Isulte** : `isulte_menu.png` (écran-titre), `isulte_main.png` (village de Firma, potager et ferme) et `isulte_entree.png` (entrée sud du village), rendus 1280 × 720 du moteur réécrit.
 - **Graines de Génie** : `gdg_jardin.png` (le jardin) et `gdg_joueur.png` (écran du joueur), captures 800 × 600 du jeu corrigé.
