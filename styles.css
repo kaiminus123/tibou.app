@@ -353,6 +353,28 @@ h3 {
   letter-spacing: 0;
 }
 
+.logo-title {
+  display: flex;
+  align-items: center;
+  gap: 0.24em;
+}
+
+.logo-title img {
+  flex: none;
+  width: auto;
+  height: 0.82em;
+  border-radius: 24%;
+  box-shadow: 0 0 0 1px var(--line);
+}
+
+h3.logo-title {
+  gap: 12px;
+}
+
+h3.logo-title img {
+  height: 38px;
+}
+
 .hero-copy {
   max-width: 680px;
   margin: 24px 0 0;

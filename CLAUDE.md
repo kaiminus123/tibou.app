@@ -207,7 +207,7 @@ Le contenu de la fiche EasyCRUD reprend l'API réelle visible sur les captures :
 
 Côté visuels, les deux projets ont de vraies captures :
 
-- **Countly** : `countly_bureau.png` (mise en scène : timers rendus par l'app, fond dessiné), `countly_gestionnaire.png`, `countly_catalogue.png` (l'image de plage est dessinée par script) et `countly_ambiances.png` (page détaillée). Timers, pseudos et nombres d'ajouts sont des **exemples** : garder la mention dans la légende du catalogue.
+- **Countly** : `countly_bureau.png` (mise en scène : timers rendus par l'app, fond dessiné), `countly_gestionnaire.png`, `countly_catalogue.png` (l'image de plage est dessinée par script) et `countly_ambiances.png` (page détaillée). Le logo `countly_logo.svg` reprend l'icône de l'app sans sa marge ; il se place dans un titre `.logo-title`, avec un `alt` vide. Timers, pseudos et nombres d'ajouts sont des **exemples** : garder la mention dans la légende du catalogue.
 - **DigiJava** : `digijava_main.png` (moteur de jeu, personnage derrière la maison ; sert aussi d'`og:image`), `digijava_editor.png` (éditeur, découpe) et `digijava_placement.png` (éditeur, placement). D'autres suivront, dont la modélisation des Digimon.
 - **Legend of Isulte** : `isulte_menu.png` (écran-titre), `isulte_main.png` (village de Firma, potager et ferme) et `isulte_entree.png` (entrée sud du village), rendus 1280 × 720 du moteur réécrit.
 - **Graines de Génie** : `gdg_jardin.png` (le jardin) et `gdg_joueur.png` (écran du joueur), captures 800 × 600 du jeu corrigé.
